@@ -17,7 +17,7 @@ export default function Home() {
     <>
       {/* Hero — navy + gold, GT Road focus */}
       <section className="relative">
-        <div className="relative h-[560px] w-full md:h-[620px]">
+        <div className="relative min-h-[680px] w-full md:h-[620px] md:min-h-0">
           <Image
             src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=80"
             alt="City skyline at dusk — DHA Gujranwala, Main GT Road"
@@ -27,14 +27,14 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-900/60 to-brand-900/90" />
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500" />
-          <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 pb-24 text-center text-white">
+          <div className="relative mx-auto flex min-h-[680px] w-full max-w-7xl flex-col items-center justify-center px-4 pb-28 text-center text-white md:h-full md:pb-24">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/60 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-200 backdrop-blur">
               ★ Main GT Road · Rahwali Cantt · Open 7 days
             </p>
-            <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">
+            <h1 className="mt-5 max-w-3xl text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-6xl">
               DHA Gujranwala, <span className="text-gold-400">GT Road side</span> — plots &amp; files
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-slate-200">
+            <p className="mt-4 max-w-xl text-base text-slate-200 md:text-lg">
               {agency.tagline}. Sectors A and B, Commercial Zones 1 &amp; 2, Executive Block and Rachna Villas —
               with honest consultancy at every step.
             </p>
@@ -46,12 +46,12 @@ export default function Home() {
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
               <span><strong className="text-white">100%</strong> transparent deals</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
-              <span>{agency.addressShort}</span>
+              <span className="hidden sm:inline">{agency.addressShort}</span>
             </div>
           </div>
         </div>
         {/* Search card overlapping the hero */}
-        <div className="relative z-10 mx-auto -mt-24 max-w-7xl px-4">
+        <div className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 md:-mt-24">
           <SearchFilter variant="hero" />
         </div>
       </section>
