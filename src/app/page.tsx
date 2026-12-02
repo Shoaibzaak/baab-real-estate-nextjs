@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, allListings, dhaFacts, dhaSectors, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { agency, allListings, dhaFacts, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import InstagramReel from "@/components/InstagramReel";
 import dynamic from "next/dynamic";
@@ -100,7 +100,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pb-4 pt-6">
         <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA Gujranwala · Main GT Road</p>
         <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
-          GT Road side map — which plots are in which sector
+          DHA Gujranwala map — every sector, at a glance
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Find a sector first, then the price. Tap any marker on the interactive map
@@ -108,7 +108,7 @@ export default function Home() {
           Switch between satellite and street view with the layer button, top right.
         </p>
         <div className="mt-6">
-          <GtRoadLeafletMap sectors={dhaSectors} checkedOn={checkedOn} />
+          <GtRoadLeafletMap checkedOn={checkedOn} />
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/gt-road" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">

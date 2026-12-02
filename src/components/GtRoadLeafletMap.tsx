@@ -1,25 +1,31 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { agency, dhaSectors as codeSectors, type DhaSector } from "@/data/projects";
+import { agency, dhaAllSectors, type DhaSector } from "@/data/projects";
 import "leaflet/dist/leaflet.css";
 
 /**
- * DHA Gujranwala GT ROAD SIDE — interactive Leaflet map.
+ * DHA Gujranwala — ALL SECTORS — interactive Leaflet map.
  *
  * Original map built on our own site with Leaflet (open source), using
  * OpenStreetMap streets and Esri satellite imagery as base layers.
- * Only the GT Road side is shown: Sectors A and B, Commercial Zones
- * 1 & 2, Executive Block, Rachna Villas, DHA Office, and our office
+ * The map shows EVERY DHA Gujranwala sector for reference: Sectors A,
+ * B, C, D, E, G, H, J, K, L, M, Q, Executive Block, Rachna Villas,
+ * ARY Laguna, Commercial Zones 1, 2 & 3, DHA Office, and our office
  * on Main GT Road, Rahwali Cantt.
+ *
+ * NOTE: the map is for reference only. BAAB Real Estate deals in the
+ * GT Road side only — Sectors A & B, Commercial Zones 1 & 2,
+ * Executive Block and Rachna Villas. No other sector is a listing.
  *
  * Sector markers are APPROXIMATE positions arranged per DHA Gujranwala's
  * Provisional Zoning Plan — confirm the exact plot location with our
- * office before visiting. Centre: GT Road side of DHA Gujranwala
- * (DHA relation lat 32.2856, lon 74.1229).
+ * office before visiting. Centre: DHA Gujranwala (DHA relation lat
+ * 32.2856, lon 74.1229).
  *
  * Prices / sizes / status in the popups come only from the site's own
- * dhaSectors data. Places with no price row say "Ask the office".
+ * dhaAllSectors data (DHA guide, checked 3 Dec 2026). Sectors with no
+ * price row say "Ask the office".
  */
 
 type Status = "possession" | "ready" | "non-possession" | "unknown" | "office";
@@ -49,10 +55,22 @@ const PINS: SectorPin[] = [
   { key: "dha-office", label: "DHA Office", short: "DHA", lat: 32.29, lon: 74.13, status: "unknown", blurb: "DHA Gujranwala Head Office, Main Boulevard" },
   { key: "a", label: "Sector A", short: "A", lat: 32.2945, lon: 74.135, status: "non-possession", match: "Sector A" },
   { key: "b", label: "Sector B", short: "B", lat: 32.2745, lon: 74.145, status: "non-possession", match: "Sector B" },
-  { key: "cz1", label: "Commercial Zone 1", short: "CZ1", lat: 32.292, lon: 74.14, status: "unknown", blurb: "Commercial plots near the Northern Entrance, adjoining Sector A" },
-  { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", blurb: "Commercial plots on Main Boulevard, by the Main Entrance from GT Road" },
+  { key: "c", label: "Sector C", short: "C", lat: 32.294, lon: 74.12, status: "possession", match: "Sector C" },
+  { key: "d", label: "Sector D", short: "D", lat: 32.286, lon: 74.128, status: "non-possession", match: "Sector D" },
+  { key: "e", label: "Sector E", short: "E", lat: 32.282, lon: 74.138, status: "unknown" },
+  { key: "g", label: "Sector G", short: "G", lat: 32.293, lon: 74.108, status: "possession", match: "Sector G" },
+  { key: "h", label: "Sector H", short: "H", lat: 32.288, lon: 74.118, status: "unknown" },
+  { key: "j", label: "Sector J", short: "J", lat: 32.284, lon: 74.148, status: "unknown" },
+  { key: "k", label: "Sector K", short: "K", lat: 32.293, lon: 74.095, status: "ready", match: "Sector K" },
+  { key: "l", label: "Sector L", short: "L", lat: 32.284, lon: 74.098, status: "ready", match: "Sector L" },
+  { key: "m", label: "Sector M", short: "M", lat: 32.273, lon: 74.13, status: "unknown" },
+  { key: "q", label: "Sector Q", short: "Q", lat: 32.273, lon: 74.1, status: "non-possession", match: "Sector Q" },
   { key: "exec", label: "Executive Block", short: "EX", lat: 32.283, lon: 74.133, status: "possession", match: "Executive Block" },
   { key: "rachna", label: "Rachna Villas", short: "RV", lat: 32.296, lon: 74.14, status: "unknown", blurb: "Gated villa community near Sector A" },
+  { key: "ary", label: "ARY Laguna", short: "AL", lat: 32.27, lon: 74.096, status: "unknown", blurb: "Residential enclave near Sector Q" },
+  { key: "cz1", label: "Commercial Zone 1", short: "CZ1", lat: 32.292, lon: 74.14, status: "unknown", blurb: "Commercial plots near the Northern Entrance, adjoining Sector A" },
+  { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", blurb: "Commercial plots on Main Boulevard, by the Main Entrance from GT Road" },
+  { key: "cz3", label: "Commercial Zone 3", short: "CZ3", lat: 32.2815, lon: 74.13, status: "unknown", blurb: "Commercial plots on Main Boulevard, next to the Executive Block" },
 ];
 
 function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
@@ -75,15 +93,14 @@ function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): 
 
 export default function GtRoadLeafletMap({
   compact = false,
-  sectors,
   checkedOn = "3 Dec 2026",
 }: {
   compact?: boolean;
-  /** Sector prices — from the site's own data. */
-  sectors?: DhaSector[];
   checkedOn?: string;
 }) {
-  const dhaSectors = sectors ?? codeSectors;
+  // Popups use the ALL-sectors guide — the map is a DHA-wide reference.
+  // Listings and the GT Road price guide still use dhaSectors (GT Road only).
+  const dhaSectors = dhaAllSectors;
   const mapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -107,7 +124,7 @@ export default function GtRoadLeafletMap({
       );
 
       map = L.map(mapRef.current, {
-        center: [32.282, 74.14],
+        center: [32.285, 74.122],
         zoom: 14,
         layers: [streets],
         scrollWheelZoom: true,
@@ -144,11 +161,12 @@ export default function GtRoadLeafletMap({
         ref={mapRef}
         className={`w-full overflow-hidden rounded-[24px] ring-1 ring-slate-200/80 ${compact ? "h-[320px]" : "h-[420px] md:h-[520px]"}`}
         role="application"
-        aria-label="Interactive map of the GT Road side of DHA Gujranwala"
+        aria-label="Interactive map of all DHA Gujranwala sectors"
       />
       {/* Legend */}
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.possession }} /> Possession live</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.ready }} /> Construction ready</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR["non-possession"] }} /> Non-possession</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.office }} /> Our office</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.unknown }} /> Ask the office</span>
@@ -157,6 +175,11 @@ export default function GtRoadLeafletMap({
         Interactive map powered by Leaflet with OpenStreetMap streets and Esri satellite imagery.
         Tap a marker to see that sector&apos;s plot sizes, status and indicative prices. Sector
         markers are approximate — confirm the exact plot location with our office before visiting.
+      </p>
+      <p className="mt-2 text-sm font-semibold text-slate-700">
+        Map shows all DHA Gujranwala sectors for reference — BAAB Real Estate deals in the
+        GT Road side: Sectors A &amp; B, Commercial Zones 1 &amp; 2, Executive Block and
+        Rachna Villas.
       </p>
     </div>
   );

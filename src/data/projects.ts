@@ -113,6 +113,34 @@ export const dhaSectors: DhaSector[] = [
   { sector: "Executive Block", status: "Possession live", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore" },
 ];
 
+/**
+ * ALL DHA Gujranwala sectors — MAP REFERENCE ONLY.
+ * Used only for the popups on the home-page map, so visitors can see
+ * every sector's indicative price. These rows are NOT listings and do
+ * NOT appear in the GT Road price guide or any listing — BAAB deals in
+ * the GT Road side only (dhaSectors above). Values copied from the DHA
+ * Gujranwala guide, checked 3 Dec 2026 (emanholdings.pk daily board).
+ */
+export const dhaAllSectors: DhaSector[] = [
+  { sector: "Sector A1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–56 lakh · 10 Marla PKR 75–82 lakh" },
+  { sector: "Sector A2", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 52–60 lakh · 10 Marla PKR 85–95 lakh" },
+  { sector: "Sector B1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–78 lakh" },
+  { sector: "Sector B4", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 42–48 lakh · 10 Marla PKR 82–88 lakh" },
+  { sector: "Sector B5", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–52 lakh · 10 Marla PKR 80–88 lakh" },
+  { sector: "Sector C1", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 37–42 lakh" },
+  { sector: "Sector C2", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 35–40 lakh" },
+  { sector: "Sector C3", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 40–46 lakh" },
+  { sector: "Sector C4", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 42–48 lakh" },
+  { sector: "Sector C5", status: "Possession live", sizes: "10 Marla", priceNote: "10 Marla PKR 88–96.5 lakh" },
+  { sector: "Sector C6", status: "Non-possession", sizes: "10 Marla", priceNote: "10 Marla PKR 92 lakh–1.05 crore" },
+  { sector: "Sector D1", status: "Non-possession", sizes: "1 Kanal", priceNote: "1 Kanal PKR 1.08–1.10 crore" },
+  { sector: "Sector G", status: "Possession live", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 66–72 lakh · 1 Kanal PKR 1.05–1.22 crore" },
+  { sector: "Sector K", status: "Construction ready", sizes: "5, 8 Marla", priceNote: "5 Marla PKR 27–38 lakh — cheapest entry for a located plot" },
+  { sector: "Sector L", status: "Construction ready", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 62–73 lakh · 1 Kanal PKR 92 lakh–1.15 crore" },
+  { sector: "Sector Q", status: "Non-possession", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 42–55 lakh · 1 Kanal PKR 64–75 lakh — lowest entry for a located plot" },
+  { sector: "Executive Block", status: "Possession live", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore" },
+];
+
 export const dhaFacts = {
   location: "Main GT Road (N-5), Rahwali Cantt, Gujranwala — at Chenab Gate",
   size: "About 11,000 kanal, Phase 1 — BAAB covers only the GT Road side: Sectors A & B, Commercial Zones 1 & 2, Executive Block, Rachna Villas",
