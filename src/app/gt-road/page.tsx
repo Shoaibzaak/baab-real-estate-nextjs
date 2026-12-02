@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { agency, dhaFacts, dhaPriceGuide, dhaSectors, formatLakh, gtRoadAreas, gtRoadListings } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
-import dynamic from "next/dynamic";
-const GtRoadLeafletMap = dynamic(() => import("@/components/GtRoadLeafletMap"), { ssr: false });
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
@@ -158,19 +156,14 @@ export default function GtRoadPage() {
         </div>
       </section>
 
-      {/* Map */}
-      <section className="mt-12">
-        <h2 className="text-2xl font-extrabold text-slate-900">GT Road side map</h2>
+      {/* Map lives on the home page only */}
+      <section className="mt-12 rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200/80">
+        <h2 className="text-2xl font-extrabold text-slate-900">Where is it on the map?</h2>
         <p className="mt-2 max-w-3xl text-slate-600">
-          See where the sectors sit — Main GT Road, the sector blocks and the commercial
-          zones — on the map below. It works on mobile too: pinch to zoom and drag to
-          explore before you visit our office at {agency.address}.
-        </p>
-        <div className="mt-4">
-          <GtRoadLeafletMap sectors={dhaSectors} checkedOn={checkedOn} />
-        </div>
-        <p className="mt-3 text-sm text-slate-500">
-          Switch between satellite and street view with the layer button, top right.
+          The interactive DHA map is on our home page — see where the sectors sit along Main GT Road.{" "}
+          <Link href="/" className="font-bold text-brand-600 hover:underline">
+            See the map on the home page →
+          </Link>{" "}
           For DHA Gujranwala itself, also see the{" "}
           <a className="font-bold text-brand-600 hover:underline" href="https://www.dhagwa.com/" target="_blank" rel="noopener noreferrer">
             official DHA Gujranwala site — dhagwa.com

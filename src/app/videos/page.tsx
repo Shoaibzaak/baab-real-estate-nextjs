@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { agency, instagramChannel, reels } from "@/data/projects";
+import InstagramReel from "@/components/InstagramReel";
 
 export const metadata: Metadata = {
   title: "Watch on Instagram | BAAB Real Estate",
@@ -27,30 +28,31 @@ export default function VideosPage() {
         </a>
       </p>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reels.map((r, i) => (
-          <a
+          <div
             key={r.url}
-            href={r.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group overflow-hidden rounded-[20px] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="overflow-hidden rounded-[20px] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80"
           >
-            <div className={`flex h-40 w-full flex-col justify-between p-5 ${i === 0 ? "bg-gradient-to-br from-brand-700 to-brand-900" : "bg-gradient-to-br from-slate-800 to-slate-900"}`}>
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-brand-900">
-                  {i === 0 ? "★ Latest property video" : "Reel"}
-                </span>
-                <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800">▶ Watch</span>
-              </div>
-              <p className="text-lg font-extrabold leading-snug text-white">{r.title}</p>
+            <div className="p-4 pb-0">
+              <span className="inline-block rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-brand-900">
+                {i === 0 ? "★ Latest property video" : "Reel"}
+              </span>
+              <p className="mt-2 text-lg font-extrabold leading-snug text-slate-900">{r.title}</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-gold-600">{r.date}</p>
             </div>
-            <div className="p-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-gold-600">{r.date}</p>
-              <p className="mt-2 text-sm text-slate-600">{r.note}</p>
-              <p className="mt-3 font-bold text-brand-600 transition group-hover:underline">Watch on Instagram →</p>
+            <div className="px-2 pb-2 pt-3">
+              <InstagramReel url={r.url} title={r.title} />
             </div>
-          </a>
+            <div className="px-5 pb-5">
+              <p className="text-sm text-slate-600">{r.note}</p>
+              <p className="mt-3 font-bold text-brand-600">
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  Watch on Instagram →
+                </a>
+              </p>
+            </div>
+          </div>
         ))}
         <a
           href={instagramChannel}

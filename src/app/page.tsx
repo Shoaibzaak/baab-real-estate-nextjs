@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { agency, allListings, dhaFacts, dhaSectors, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
+import InstagramReel from "@/components/InstagramReel";
 import dynamic from "next/dynamic";
 const GtRoadLeafletMap = dynamic(() => import("@/components/GtRoadLeafletMap"), { ssr: false });
 import SearchFilter from "@/components/SearchFilter";
@@ -116,6 +117,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About DHA Gujranwala */}
+      <section className="mx-auto max-w-7xl px-4 py-10">
+        <p className="text-sm font-bold uppercase tracking-widest text-gold-600">About DHA Gujranwala</p>
+        <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
+          A planned DHA city, right on Main GT Road
+        </h2>
+        <p className="mt-2 max-w-3xl text-slate-600">
+          DHA Gujranwala sits on Main GT Road (N-5), near Rahwali Cantt at Chenab Gate — about 8–10 km from
+          Gujranwala city centre, with direct access to Lahore, Sialkot and Wazirabad.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-[20px] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-bold text-slate-900">🛣️ Three entrances, all from GT Road</p>
+            <p className="mt-1 text-sm text-slate-600">
+              Northern, Main and Southern entrances all open onto Main GT Road. The Main Entrance leads onto the
+              200-ft Main Boulevard; the Southern Entrance sits near Sector B.
+            </p>
+          </div>
+          <div className="rounded-[20px] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-bold text-slate-900">📍 Sectors A &amp; B front the GT Road</p>
+            <p className="mt-1 text-sm text-slate-600">
+              The two GT Road side sectors. Sector B is bounded by GT Road on the east and Chenab Road on the
+              south; Sector A sits near the Northern Entrance, next to Rachna Villas.
+            </p>
+          </div>
+          <div className="rounded-[20px] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-bold text-slate-900">🏙️ A planned community</p>
+            <p className="mt-1 text-sm text-slate-600">
+              Wide carpeted roads, green belts, and plots reserved for schools, parks, mosques and a hospital site —
+              with 24/7 security and underground utilities.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Our vision */}
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2">
@@ -226,29 +262,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Videos */}
+      {/* Videos — real Instagram Reels, with their real thumbnails */}
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-gold-600">Watch on Instagram</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Our latest videos</h2>
-            <p className="mt-2 text-slate-500">Gujranwala property figures, the Metro bus project, and more from @dhagujranwala_baab_real_estate.</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-gold-600">Watch our videos</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Watch our videos</h2>
+            <p className="mt-2 text-slate-500">Real videos from our Instagram — Gujranwala property figures, the Metro bus project, and more from @dhagujranwala_baab_real_estate. Tap any video to watch it on Instagram.</p>
           </div>
           <Link href="/videos" className="hidden font-bold text-brand-600 hover:underline md:block">All videos →</Link>
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
           {reels.slice(0, 3).map((r, i) => (
-            <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="flex h-36 w-full flex-col justify-between bg-gradient-to-br from-brand-700 to-brand-900 p-5">
-                <span className="w-fit rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-brand-900">{i === 0 ? "★ Latest property video" : "Reel"}</span>
-                <p className="text-lg font-extrabold leading-snug text-white">{r.title}</p>
+            <div key={r.url} className="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-slate-200/80">
+              <div className="p-4 pb-0">
+                <span className="inline-block rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-brand-900">{i === 0 ? "★ Latest property video" : "Reel"}</span>
+                <p className="mt-2 text-lg font-extrabold leading-snug text-slate-900">{r.title}</p>
+                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-gold-600">{r.date}</p>
               </div>
-              <div className="p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-gold-600">{r.date}</p>
-                <p className="mt-2 text-sm text-slate-600">{r.note}</p>
-                <p className="mt-3 font-bold text-brand-600 group-hover:underline">Watch on Instagram →</p>
+              <div className="px-2 pb-2 pt-3">
+                <InstagramReel url={r.url} title={r.title} />
               </div>
-            </a>
+              <p className="px-5 pb-5 text-sm text-slate-600">{r.note}</p>
+            </div>
           ))}
         </div>
       </section>

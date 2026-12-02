@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { agency, team } from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
-
-const GtRoadLeafletMap = dynamic(() => import("@/components/GtRoadLeafletMap"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "Contact Us | BAAB Real Estate",
@@ -26,10 +23,7 @@ export default function ContactPage() {
             <p><strong>Hours:</strong> {agency.hours}</p>
             <WhatsAppCta message="Hello BAAB Real Estate, I want to ask about a property on the GT Road side of DHA Gujranwala." />
             <p className="text-xs text-slate-500">Fastest reply is usually on WhatsApp ({agency.phoneDisplay}) — or use the form.</p>
-          </div>
-          <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-slate-200/80">
-            <GtRoadLeafletMap compact />
-            <p className="bg-white px-4 py-3 text-sm text-slate-600">
+            <p className="text-sm text-slate-600">
               Find us at {agency.address}.{" "}
               <a
                 className="font-bold text-brand-600 hover:underline"
@@ -39,6 +33,11 @@ export default function ContactPage() {
               >
                 Open in OpenStreetMap →
               </a>
+              {" "}The interactive DHA map is on our{" "}
+              <a className="font-bold text-brand-600 hover:underline" href="/">
+                home page
+              </a>
+              .
             </p>
           </div>
           <div className="mt-6 rounded-[24px] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80">
