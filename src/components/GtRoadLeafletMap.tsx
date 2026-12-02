@@ -1,0 +1,163 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { agency, dhaSectors as codeSectors, type DhaSector } from "@/data/projects";
+import "leaflet/dist/leaflet.css";
+
+/**
+ * DHA Gujranwala GT ROAD SIDE — interactive Leaflet map.
+ *
+ * Original map built on our own site with Leaflet (open source), using
+ * OpenStreetMap streets and Esri satellite imagery as base layers.
+ * Only the GT Road side is shown: Sectors A and B, Commercial Zones
+ * 1 & 2, Executive Block, Rachna Villas, DHA Office, and our office
+ * on Main GT Road, Rahwali Cantt.
+ *
+ * Sector markers are APPROXIMATE positions arranged per DHA Gujranwala's
+ * Provisional Zoning Plan — confirm the exact plot location with our
+ * office before visiting. Centre: GT Road side of DHA Gujranwala
+ * (DHA relation lat 32.2856, lon 74.1229).
+ *
+ * Prices / sizes / status in the popups come only from the site's own
+ * dhaSectors data. Places with no price row say "Ask the office".
+ */
+
+type Status = "possession" | "ready" | "non-possession" | "unknown" | "office";
+
+const STATUS_COLOR: Record<Status, string> = {
+  possession: "#16a34a",
+  ready: "#d97706",
+  "non-possession": "#2563eb",
+  unknown: "#64748b",
+  office: "#c9a227",
+};
+
+interface SectorPin {
+  key: string;
+  label: string;
+  short: string;
+  lat: number;
+  lon: number;
+  status: Status;
+  /** Prefix used to match rows in dhaSectors (e.g. "Sector A" matches A1/A2). */
+  match?: string;
+  blurb?: string;
+}
+
+const PINS: SectorPin[] = [
+  { key: "office", label: "Our Office — BAAB Real Estate", short: "★", lat: 32.27, lon: 74.15, status: "office", blurb: agency.address },
+  { key: "dha-office", label: "DHA Office", short: "DHA", lat: 32.29, lon: 74.13, status: "unknown", blurb: "DHA Gujranwala Head Office, Main Boulevard" },
+  { key: "a", label: "Sector A", short: "A", lat: 32.2945, lon: 74.135, status: "non-possession", match: "Sector A" },
+  { key: "b", label: "Sector B", short: "B", lat: 32.2745, lon: 74.145, status: "non-possession", match: "Sector B" },
+  { key: "cz1", label: "Commercial Zone 1", short: "CZ1", lat: 32.292, lon: 74.14, status: "unknown", blurb: "Commercial plots near the Northern Entrance, adjoining Sector A" },
+  { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", blurb: "Commercial plots on Main Boulevard, by the Main Entrance from GT Road" },
+  { key: "exec", label: "Executive Block", short: "EX", lat: 32.283, lon: 74.133, status: "possession", match: "Executive Block" },
+  { key: "rachna", label: "Rachna Villas", short: "RV", lat: 32.296, lon: 74.14, status: "unknown", blurb: "Gated villa community near Sector A" },
+];
+
+function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
+  const rows = pin.match ? dhaSectors.filter((s) => s.sector.startsWith(pin.match as string)) : [];
+  let body = "";
+  if (pin.key === "office") {
+    body = `<p style="margin:4px 0 0">${agency.address}</p><p style="margin:4px 0 0"><strong>WhatsApp:</strong> ${agency.phoneDisplay}</p>`;
+  } else if (rows.length > 0) {
+    const status = rows[0].status;
+    body = `<p style="margin:4px 0 0"><strong>Status:</strong> ${status}</p>` +
+      rows.map((r) => `<p style="margin:4px 0 0"><strong>${r.sector}:</strong> ${r.sizes} — ${r.priceNote}</p>`).join("");
+  } else {
+    body = `<p style="margin:4px 0 0">Ask the office for the live rate.</p>`;
+  }
+  if (pin.blurb && pin.key !== "office") {
+    body += `<p style="margin:4px 0 0;color:#475569">${pin.blurb}</p>`;
+  }
+  return `<div style="min-width:200px;max-width:260px"><strong style="font-size:15px">${pin.label}</strong>${body}<p style="margin:6px 0 0;font-size:12px;color:#64748b">Indicative prices, checked ${checkedOn}. Confirm the live rate with our office.</p></div>`;
+}
+
+export default function GtRoadLeafletMap({
+  compact = false,
+  sectors,
+  checkedOn = "3 Dec 2026",
+}: {
+  compact?: boolean;
+  /** Sector prices — from the site's own data. */
+  sectors?: DhaSector[];
+  checkedOn?: string;
+}) {
+  const dhaSectors = sectors ?? codeSectors;
+  const mapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let map: import("leaflet").Map | null = null;
+    let cancelled = false;
+
+    (async () => {
+      const L = await import("leaflet");
+      if (cancelled || !mapRef.current) return;
+
+      const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      });
+      const satellite = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          attribution: "Esri, Maxar, Earthstar Geographics",
+        }
+      );
+
+      map = L.map(mapRef.current, {
+        center: [32.282, 74.14],
+        zoom: 14,
+        layers: [streets],
+        scrollWheelZoom: true,
+      });
+      L.control.scale().addTo(map);
+      L.control.layers({ Streets: streets, Satellite: satellite }).addTo(map);
+
+      for (const pin of PINS) {
+        const color = STATUS_COLOR[pin.status];
+        const icon = L.divIcon({
+          className: "",
+          html:
+            `<div style="display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:9999px;background:${color};color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap">${pin.short}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16],
+        });
+        L.marker([pin.lat, pin.lon], { icon }).addTo(map).bindPopup(popupHtml(pin, dhaSectors, checkedOn));
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (map) {
+        map.remove();
+        map = null;
+      }
+    };
+  }, [dhaSectors, checkedOn]);
+
+  return (
+    <div>
+      <div
+        ref={mapRef}
+        className={`w-full overflow-hidden rounded-[24px] ring-1 ring-slate-200/80 ${compact ? "h-[320px]" : "h-[420px] md:h-[520px]"}`}
+        role="application"
+        aria-label="Interactive map of the GT Road side of DHA Gujranwala"
+      />
+      {/* Legend */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.possession }} /> Possession live</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR["non-possession"] }} /> Non-possession</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.office }} /> Our office</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.unknown }} /> Ask the office</span>
+      </div>
+      <p className="mt-2 text-sm text-slate-500">
+        Interactive map powered by Leaflet with OpenStreetMap streets and Esri satellite imagery.
+        Tap a marker to see that sector&apos;s plot sizes, status and indicative prices. Sector
+        markers are approximate — confirm the exact plot location with our office before visiting.
+      </p>
+    </div>
+  );
+}
