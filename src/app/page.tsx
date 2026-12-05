@@ -114,6 +114,9 @@ export default function Home() {
           <Link href="/gt-road" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
             See the full GT Road price guide →
           </Link>
+          <Link href="/dha-sectors" className="inline-block rounded-full border-2 border-brand-600 px-6 py-3 font-bold text-brand-600 hover:bg-brand-50">
+            All DHA sectors &amp; official maps →
+          </Link>
         </div>
       </section>
 

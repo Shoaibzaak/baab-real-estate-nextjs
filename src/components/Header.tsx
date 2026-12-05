@@ -8,6 +8,7 @@ import { agency, allListings } from "@/data/projects";
 const links = [
   { href: "/", label: "Home" },
   { href: "/gt-road", label: "GT Road DHA" },
+  { href: "/dha-sectors", label: "DHA Sectors" },
   { href: "/projects", label: "Projects" },
   { href: "/videos", label: "Videos" },
   { href: "/services", label: "Services" },

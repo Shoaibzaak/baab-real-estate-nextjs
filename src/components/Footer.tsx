@@ -20,6 +20,7 @@ export default function Footer() {
             <li><Link className="hover:text-white" href="/">Home</Link></li>
             <li><Link className="hover:text-white" href="/projects">GT Road Projects</Link></li>
             <li><Link className="hover:text-white" href="/gt-road">GT Road DHA Guide</Link></li>
+            <li><Link className="hover:text-white" href="/dha-sectors">DHA Sectors — Official Maps</Link></li>
             <li><Link className="hover:text-white" href="/videos">Watch on Instagram</Link></li>
             <li><Link className="hover:text-white" href="/services">Services</Link></li>
             <li><Link className="hover:text-white" href="/about">About Us</Link></li>

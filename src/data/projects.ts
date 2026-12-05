@@ -227,6 +227,199 @@ export const gtRoadAreas: GtRoadArea[] = [
   },
 ];
 
+/**
+ * DHA GUJRANWALA — OFFICIAL SECTOR & ZONE MAPS.
+ * Every entry below is one item from DHA Gujranwala's official location
+ * map page (https://dhagwa.com/Home/LocationMap), linked out to the
+ * official sector map file on dhagwa.com. No map image is copied or
+ * hotlinked into this site — each card links to DHA's own file.
+ * Location notes are written ONLY where DHA's Provisional Master Plan
+ * clearly supports them (Sectors A & B front GT Road; CZ-2 sits by the
+ * Main Entrance; Executive Block and Rachna Villas are GT Road side).
+ * Everything else gets an honest "shown on the official master plan"
+ * line — no per-sector facts were invented.
+ * Rachna Villas has no separate map on the LocationMap page, so it
+ * links to the Provisional Master Plan PDF, where it is labelled.
+ */
+export const DHA_LOCATION_MAP_URL = "https://dhagwa.com/Home/LocationMap";
+export const DHA_MASTER_PLAN_URL =
+  "https://dhagwa.com/Content/LocationMap/ProvisionalMasterPlan_updated1.pdf";
+
+export interface DhaOfficialMap {
+  name: string;
+  kind: string;
+  /** True only for the GT Road side areas BAAB deals in. */
+  baabDeals: boolean;
+  note: string;
+  mapUrl: string;
+  mapLabel: string;
+}
+
+export const dhaOfficialMaps: DhaOfficialMap[] = [
+  // GT Road side — BAAB deals here
+  {
+    name: "Sector A",
+    kind: "Residential sector",
+    baabDeals: true,
+    note: "Fronts Main GT Road, near the Northern Entrance, next to Rachna Villas and Commercial Zone 1.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20A_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector B",
+    kind: "Residential sector",
+    baabDeals: true,
+    note: "Fronts Main GT Road on the east, bounded by Chenab Road on the south, near the Southern Entrance.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20B_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Commercial Zone 1",
+    kind: "Commercial zone",
+    baabDeals: true,
+    note: "Commercial zone on the GT Road side, adjoining Sector A near the Northern Entrance.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-01_updated.pdf",
+    mapLabel: "Official zone map (PDF)",
+  },
+  {
+    name: "Commercial Zone 2",
+    kind: "Commercial zone",
+    baabDeals: true,
+    note: "Commercial zone on the 200-ft Main Boulevard, by the Main Entrance from GT Road.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-02_updated.pdf",
+    mapLabel: "Official zone map (PDF)",
+  },
+  {
+    name: "Executive Block",
+    kind: "Residential block",
+    baabDeals: true,
+    note: "Premium block on the GT Road side, adjacent to Cantt. Possession is live here.",
+    mapUrl: "https://dhagwa.com/Content/Images/executive_block_map.jpeg",
+    mapLabel: "Official block map (JPG)",
+  },
+  {
+    name: "Rachna Villas",
+    kind: "Villa community",
+    baabDeals: true,
+    note: "Gated villa community on the GT Road side, near Sector A and the Northern Entrance. Shown on the Provisional Master Plan.",
+    mapUrl: DHA_MASTER_PLAN_URL,
+    mapLabel: "See it on the Provisional Master Plan (PDF)",
+  },
+  // All other sectors & zones — for reference only
+  {
+    name: "Sector C",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sec%20C%20Updated%2008%20Jul%2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector K & L",
+    kind: "Residential sectors",
+    baabDeals: false,
+    note: "Residential sectors shown on DHA Gujranwala's official master plan — see their official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20K%20&%20L_Updated_30%20JUL%2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector G",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sec%20G%20Updated%20Map%2011%20Oct%2024.pdf",
+    mapLabel: "Official sector map (PDF)",
+  },
+  {
+    name: "Sector D",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sector%20D.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector J",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20J_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector Q",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SectorQ.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector E",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20E_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Villa Sector A",
+    kind: "Villa sector",
+    baabDeals: false,
+    note: "Villa sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/VillaMap.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector M",
+    kind: "Residential sector",
+    baabDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC-M_UPDATED_SEP-2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Commercial Zone 3",
+    kind: "Commercial zone",
+    baabDeals: false,
+    note: "Commercial zone shown on DHA Gujranwala's official master plan — see its official zone map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-3.jpg",
+    mapLabel: "Official zone map (JPG)",
+  },
+  {
+    name: "Sector K Main Commercial",
+    kind: "Commercial area",
+    baabDeals: false,
+    note: "Main commercial area of Sector K, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20K_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Sector L Main Commercial",
+    kind: "Commercial area",
+    baabDeals: false,
+    note: "Main commercial area of Sector L, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20L_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Sector M Main Commercial",
+    kind: "Commercial area",
+    baabDeals: false,
+    note: "Main commercial area of Sector M, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20M_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Dealer's Enclave — Commercial Zone 4",
+    kind: "Commercial zone",
+    baabDeals: false,
+    note: "Commercial zone (Dealer's Enclave) shown on DHA Gujranwala's official master plan — see its official zone map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/DEALER-ENCLAVE_SEP-2026.jpg",
+    mapLabel: "Official zone map (JPG)",
+  },
+];
+
 /** Popular places around GT Road, Rahwali Cantt — names only, no distances. */
 export interface NearbyPlace {
   name: string;
