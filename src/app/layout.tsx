@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AiAssistant from "@/components/AiAssistant";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { getDhaPrices } from "@/lib/prices";
 
 // Google Search Console verification — only included when the env var
 // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is set in Vercel. Unset = no tag.
@@ -27,15 +28,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Live DHA prices for the chat assistant — from the Google Sheet when it
+  // is connected, code fallback otherwise (re-checked hourly).
+  const { sectors, allSectors, checkedOn } = await getDhaPrices();
   return (
     <html lang="en">
       <body>
         <Header />
         <main>{children}</main>
         <Footer />
-        {/* Free AI chat assistant — answers from the site's static data, no API key needed */}
-        <AiAssistant />
+        {/* Free AI chat assistant — trained on the DHA rate sheet, no API key needed */}
+        <AiAssistant priceData={{ sectors, allSectors, checkedOn }} />
         {/* WhatsApp — floating bottom-left, opposite the chat assistant */}
         <WhatsAppButton />
       </body>

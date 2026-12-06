@@ -437,6 +437,12 @@ export const instagramChannel = "https://www.instagram.com/dhagujranwala_baab_re
 
 export const reels: Reel[] = [
   {
+    date: "4 Dec 2026",
+    title: "Just one glance, and that says it all",
+    note: "A quick look that says it all — the latest Reel from the channel.",
+    url: "https://www.instagram.com/reel/DghuP6yIbD-/",
+  },
+  {
     date: "29 Nov 2026",
     title: "Gujranwala figures + Metro bus project",
     note: "Breaking down the exact figures you need to secure your spot in Gujranwala — plus the upcoming Gujranwala Metro bus project.",
@@ -459,12 +465,6 @@ export const reels: Reel[] = [
     title: "Kashmir point",
     note: "Kashmir point — a travel moment from the channel.",
     url: "https://www.instagram.com/reel/DenRLqpIYnU/",
-  },
-  {
-    date: "16 Oct 2026",
-    title: "Sakoooon",
-    note: "Peace — a travel moment from the channel.",
-    url: "https://www.instagram.com/reel/DeklMhyI5y6/",
   },
 ];
 

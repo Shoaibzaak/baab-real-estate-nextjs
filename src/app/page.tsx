@@ -99,7 +99,8 @@ export default async function Home() {
       </section>
 
       {/* Map */}
-      <section className="mx-auto max-w-7xl px-4 pb-4 pt-6">
+      {/* Map — every DHA sector, at a glance */}
+      <section id="map" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-4 pt-6">
         <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA Gujranwala · Main GT Road</p>
         <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
           DHA Gujranwala map — every sector, at a glance
@@ -278,7 +279,7 @@ export default async function Home() {
           <Link href="/videos" className="hidden font-bold text-brand-600 hover:underline md:block">All videos →</Link>
         </div>
         <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
-          {reels.slice(0, 3).map((r, i) => (
+          {reels.slice(0, 5).map((r, i) => (
             <div key={r.url} className="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-slate-200/80">
               <div className="p-4 pb-0">
                 <span className="inline-block rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-brand-900">{i === 0 ? "★ Latest property video" : "Reel"}</span>

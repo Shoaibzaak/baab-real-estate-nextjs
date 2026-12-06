@@ -19,7 +19,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/">Home</Link></li>
             <li><Link className="hover:text-white" href="/projects">GT Road Projects</Link></li>
-            <li><Link className="hover:text-white" href="/gt-road">GT Road DHA Guide</Link></li>
+            <li><Link className="hover:text-white" href="/gt-road">GT Road Rahwali Cantt Guide</Link></li>
             <li><Link className="hover:text-white" href="/dha-sectors">DHA Sectors — Official Maps</Link></li>
             <li><Link className="hover:text-white" href="/videos">Watch on Instagram</Link></li>
             <li><Link className="hover:text-white" href="/services">Services</Link></li>
@@ -49,8 +49,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} {agency.name}. All rights reserved. ·
-        Built with Next.js — project prices are indicative starting prices.
+        © {new Date().getFullYear()} {agency.name}. All rights reserved.
       </div>
     </footer>
   );
