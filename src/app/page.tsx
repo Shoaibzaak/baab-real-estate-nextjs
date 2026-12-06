@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { agency, nearbyPlaces, reels, services, values } from "@/data/projects";
 import { getListings } from "@/lib/listings";
 import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
@@ -74,29 +74,6 @@ export default async function Home() {
           <Link href="/gt-road" className="shrink-0 rounded-full bg-gold-500 px-6 py-3 font-bold text-brand-900 hover:bg-gold-400">
             See GT Road Guide →
           </Link>
-        </div>
-      </section>
-
-      {/* GT Road areas */}
-      <section className="mx-auto max-w-7xl px-4 py-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-gold-600">The GT Road side</p>
-        <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
-          Six areas — all on Main GT Road
-        </h2>
-        <p className="mt-2 max-w-3xl text-slate-600">
-          We cover only the GT Road side of DHA Gujranwala. Pick an area to see its plots, sizes and indicative prices.
-        </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {gtRoadAreas.map((a) => (
-            <Link key={a.key} href="/gt-road" className="group rounded-[20px] border border-gold-500/40 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-brand-600">{a.name}</h3>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-xs font-black text-gold-300">{a.short}</span>
-              </div>
-              <p className="mt-2 text-sm text-slate-600">{a.blurb}</p>
-              <p className="mt-2 text-sm font-semibold text-slate-800">{a.priceNote}</p>
-            </Link>
-          ))}
         </div>
       </section>
 

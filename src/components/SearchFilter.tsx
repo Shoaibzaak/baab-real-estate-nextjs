@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { type Project, type PropertyType } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
@@ -93,11 +94,20 @@ export default function SearchFilter({ listings, variant = "page" }: { listings:
           <p className="mt-1 text-sm text-slate-500">Try widening the location, type or budget.</p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
+        <>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {(variant === "hero" ? filtered.slice(0, 6) : filtered).map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+          {variant === "hero" && filtered.length > 6 && (
+            <div className="mt-6 text-center">
+              <Link href="/projects" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
+                View all {filtered.length} properties →
+              </Link>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
