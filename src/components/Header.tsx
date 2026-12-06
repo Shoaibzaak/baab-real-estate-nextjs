@@ -26,7 +26,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
           <span>{agency.addressShort} · {agency.hours}</span>
           <span className="flex items-center gap-4">
-            <span>{allListings.length} listings · GT Road side only</span>
+            <span>{allListings.length} listings · DHA Gujranwala &amp; GT Road Rahwali Cantt</span>
             <a className="font-bold text-gold-300 hover:text-white" href={`https://wa.me/${agency.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp {agency.phoneDisplay}</a>
           </span>
         </div>

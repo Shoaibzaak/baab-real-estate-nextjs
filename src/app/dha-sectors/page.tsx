@@ -6,7 +6,7 @@ import { WhatsAppCta } from "@/components/WhatsAppButton";
 export const metadata: Metadata = {
   title: "DHA Gujranwala Sectors — Official Maps for Every Sector & Zone | BAAB Real Estate",
   description:
-    "Every DHA Gujranwala sector and commercial zone, with a link to its official map on dhagwa.com — Sectors A, B, C, D, E, G, J, K, L, M, Q, Executive Block, Rachna Villas and Commercial Zones 1–4. BAAB Real Estate deals in the GT Road side only.",
+    "Every DHA Gujranwala sector and commercial zone, with a link to its official map on dhagwa.com — Sectors A, B, C, D, E, G, J, K, L, M, Q, Executive Block, Rachna Villas and Commercial Zones 1–4. BAAB Real Estate lists plots and houses in DHA Gujranwala and on the GT Road side, Rahwali Cantt.",
 };
 
 export default function DhaSectorsPage() {

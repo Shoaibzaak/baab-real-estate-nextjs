@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, allListings, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { agency, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { getListings } from "@/lib/listings";
 import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
 import InstagramReel from "@/components/InstagramReel";
@@ -13,8 +14,9 @@ export const revalidate = 3600; // Re-check the Google Sheet rate sheet every ho
 
 export default async function Home() {
   const { allSectors, checkedOn } = await getDhaPrices();
-  const trending = allListings.slice(0, 6);
-  const featured = allListings.filter((p) => p.area === "5 Marla").slice(0, 2);
+  const listings = await getListings();
+  const trending = listings.slice(0, 6);
+  const featured = listings.filter((p) => p.area === "5 Marla").slice(0, 2);
 
   return (
     <>
@@ -35,17 +37,17 @@ export default async function Home() {
               ★ Main GT Road · Rahwali Cantt · Open 7 days
             </p>
             <h1 className="mt-4 max-w-3xl text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-6xl">
-              DHA Gujranwala, <span className="text-gold-400">GT Road side</span> — plots &amp; files
+              DHA Gujranwala &amp; <span className="text-gold-400">GT Road Rahwali Cantt</span> — plots, houses &amp; files
             </h1>
             <p className="mt-3 max-w-xl text-base text-slate-200 md:text-lg">
-              {agency.tagline}. Sectors A and B, Commercial Zones 1 &amp; 2, Executive Block and Rachna Villas —
+              {agency.tagline}. Plots in every DHA sector and houses on the GT Road side, Rahwali Cantt —
               with honest consultancy at every step.
             </p>
             {/* Trust signals */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
-              <span><strong className="text-white">{allListings.length}</strong> listings</span>
+              <span><strong className="text-white">{listings.length}</strong> listings</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
-              <span><strong className="text-white">GT Road side</strong> only</span>
+              <span><strong className="text-white">DHA Gujranwala</strong> &amp; GT Road Rahwali Cantt</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
               <span><strong className="text-white">100%</strong> transparent deals</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
@@ -55,7 +57,7 @@ export default async function Home() {
         </div>
         {/* Search card overlapping the hero */}
         <div className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 md:-mt-24">
-          <SearchFilter variant="hero" />
+          <SearchFilter variant="hero" listings={listings} />
         </div>
       </section>
 
@@ -187,7 +189,7 @@ export default async function Home() {
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-gold-600">Trending Projects</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Most in-demand right now</h2>
-            <p className="mt-2 text-slate-500">Hand-picked GT Road side plots and files — priced from the guide, verified by our office.</p>
+            <p className="mt-2 text-slate-500">Hand-picked plots and houses — priced from our rate sheet, verified by our office.</p>
           </div>
           <Link href="/projects" className="hidden font-bold text-brand-600 hover:underline md:block">View all projects →</Link>
         </div>
@@ -215,7 +217,7 @@ export default async function Home() {
             <div><p className="text-3xl font-black text-gold-400">GT Road</p><p className="text-sm text-slate-300">Main GT Road, Rahwali Cantt office</p></div>
             <div><p className="text-3xl font-black text-gold-400">100%</p><p className="text-sm text-slate-300">Transparent transactions</p></div>
             <div><p className="text-3xl font-black text-gold-400">7 days</p><p className="text-sm text-slate-300">Open every week</p></div>
-            <div><p className="text-3xl font-black text-gold-400">6 areas</p><p className="text-sm text-slate-300">GT Road side only, one team</p></div>
+            <div><p className="text-3xl font-black text-gold-400">2 areas</p><p className="text-sm text-slate-300">DHA Gujranwala &amp; GT Road Rahwali Cantt</p></div>
           </div>
         </div>
       </section>

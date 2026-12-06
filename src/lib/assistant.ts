@@ -42,7 +42,7 @@ function teamAnswer(): string {
 
 /** Live DHA price data — passed in by the page (from the Google Sheet); falls back to the code data. */
 export interface PriceData {
-  /** GT Road side only — what BAAB deals in. */
+  /** GT Road side — one of the two areas BAAB lists in. */
   sectors: DhaSector[];
   /** Every sector in the Sheet — for reference answers. */
   allSectors: DhaSector[];
@@ -124,7 +124,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
 
   // Greeting
   if (/^(hi|hello|salam|assalam|hey|aoa)\b/.test(q) || q === "hi" || q === "hello") {
-    return "Hello! I'm the BAAB Real Estate assistant. I can help with GT Road side plots and files in DHA Gujranwala — Sectors A and B, Executive Block, Commercial Zones 1 & 2, Rachna Villas — and our services. What are you looking for — a plot, a file, or an investment?";
+    return "Hello! I'm the BAAB Real Estate assistant. I can help with plots, houses and files in DHA Gujranwala and on the GT Road side, Rahwali Cantt — and our services. What are you looking for — a plot, a house, or an investment?";
   }
 
   // Founder / team
@@ -158,7 +158,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
 
   // Cheapest / best
   if (q.includes("cheapest") || q.includes("lowest price") || q.includes("low budget") || q.includes("affordable")) {
-    return `The cheapest entry points on the GT Road side (indicative, checked ${checkedOn}):\n• Sector B — located 5 Marla plot from PKR 40 lakh\n• Sector A — located 5 Marla plot from PKR 45 lakh\n• Executive Block — 1 Kanal plot from PKR 2.5 crore\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
+    return `The cheapest entry points (indicative, checked ${checkedOn}):\n• DHA Gujranwala — 5 Marla plot in Sector K from PKR 23 lakh\n• GT Road side — 5 Marla plot in Sector B from PKR 40 lakh\n• Executive Block — 1 Kanal plot from PKR 2.5 crore\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
   }
 
   // Any price by sector + size, straight from the DHA rate sheet
@@ -179,7 +179,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         if (lines.length > 0) {
           const isGtRoad = (name: string) => sectors.some((x) => name === x.sector || name.startsWith(`${x.sector} `));
           const allGtRoad = rows.every((row) => isGtRoad(row.sector));
-          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, which we deal in." : "Those sectors are for reference — BAAB deals in the GT Road side only (Sectors A & B, Commercial Zones 1 & 2, Executive Block)."} Full guide: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
+          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} Full guide: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
         }
         return `We don't have a ${wantSize} rate listed for ${wantSector} in our rate sheet right now. WhatsApp ${agency.phoneDisplay} with the sector and size and the office will check the live rate for you.`;
       }
@@ -201,7 +201,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         allSectors.find((x) => x.sector.startsWith(wantSector));
       if (row) {
         const gtRoad = sectors.some((x) => row.sector === x.sector || row.sector.startsWith(`${x.sector} `));
-        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, which we deal in." : "That sector is for reference — BAAB deals in the GT Road side only."} Full guide: /gt-road.`;
+        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} Full guide: /gt-road.`;
       }
     }
   }
@@ -215,16 +215,16 @@ export function answerQuestion(raw: string, data?: PriceData): string {
       `${disclaimer}\n\nFull guide: /gt-road`;
   }
   if (q.includes("gt road") || q.includes("gt-road")) {
-    return `We cover ONLY the GT Road side of DHA Gujranwala:\n${gtRoadAreas.map((a) => `• ${a.name} — ${a.blurb}`).join("\n")}\n\nThree entrances, all from GT Road: Northern, Main (near Commercial Zone 2, onto the 200-ft Main Boulevard) and Southern (near Sector B). Full guide: /gt-road`;
+    return `We list properties across DHA Gujranwala, including the GT Road side:\n${gtRoadAreas.map((a) => `• ${a.name} — ${a.blurb}`).join("\n")}\n\nThree entrances, all from GT Road: Northern, Main (near Commercial Zone 2, onto the 200-ft Main Boulevard) and Southern (near Sector B). Full guide: /gt-road`;
   }
 
   // DHA price questions
   if (q.includes("dha")) {
     const size = parseSize(q);
     if (size) {
-      const lines = sizeAcrossSectors(sectors, size);
+      const lines = sizeAcrossSectors(allSectors, size);
       if (lines.length > 0) {
-        return `DHA Gujranwala GT Road side — ${size} (indicative, checked ${checkedOn}):\n` +
+        return `DHA Gujranwala — ${size} (indicative, checked ${checkedOn}):\n` +
           lines.join("\n") +
           `${disclaimer}\n\nFull sector table: /gt-road`;
       }
@@ -249,7 +249,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     return `We offer three services:\n${services.map((s) => `• ${s.title}: ${s.summary}`).join("\n")}\n\nMore detail: /services — or WhatsApp ${agency.phoneDisplay} with your requirement.`;
   }
   if (q.includes("plot") || q.includes("file") || q.includes("house") || q.includes("apartment")) {
-    return `We have ${allListings.length} listings on the site right now — plots on the GT Road side of DHA Gujranwala only. Use the search on the home page, or tell me the sector and size (for example "5 Marla plot in Sector B") and I will find it for you.`;
+    return `We have ${allListings.length} listings on the site right now — plots and houses in DHA Gujranwala and on the GT Road side, Rahwali Cantt. Use the search on the home page, or tell me the sector and size (for example "5 Marla plot in Sector B") and I will find it for you.`;
   }
 
   // Fallback — honest, no invention

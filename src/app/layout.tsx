@@ -11,14 +11,14 @@ import { getDhaPrices } from "@/lib/prices";
 const siteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
-  title: "BAAB Real Estate | DHA Gujranwala GT Road Side Plots & Files",
+  title: "BAAB Real Estate | DHA Gujranwala Plots, Houses & Files",
   description:
-    "BAAB Real Estate — Realtors & Builders on Main GT Road, Rahwali Cantt, Gujranwala. DHA Gujranwala GT Road side plots and files: Sectors A and B, Commercial Zones 1 & 2, Executive Block, Rachna Villas.",
+    "BAAB Real Estate — Realtors & Builders on Main GT Road, Rahwali Cantt, Gujranwala. Plots, houses and files in DHA Gujranwala and on the GT Road side: Sectors A and B, Commercial Zones 1 & 2, Executive Block, Rachna Villas.",
   keywords: ["BAAB Real Estate", "DHA Gujranwala GT Road", "DHA Gujranwala plots", "Sector A DHA Gujranwala", "Sector B DHA Gujranwala", "Rahwali Cantt real estate", "buy plot Gujranwala"],
   ...(siteVerification ? { verification: { google: siteVerification } } : {}),
   openGraph: {
-    title: "BAAB Real Estate | DHA Gujranwala GT Road Side Plots & Files",
-    description: "Buy GT Road side plots and files in DHA Gujranwala with BAAB Real Estate — Legacy Built, Values Upheld.",
+    title: "BAAB Real Estate | DHA Gujranwala Plots, Houses & Files",
+    description: "Buy plots, houses and files in DHA Gujranwala and on the GT Road side, Rahwali Cantt, with BAAB Real Estate — Legacy Built, Values Upheld.",
     type: "website",
   },
   icons: {

@@ -22,7 +22,7 @@ export default function AiAssistant({ priceData }: { priceData?: PriceData }) {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
-      text: "Hello! I'm the BAAB Real Estate assistant — free to use, right here on the site. I know our live DHA rate sheet, so ask me any price — for example \"5 Marla in Sector A\" or \"1 Kanal in Executive Block\" — or ask about our sectors, founder, office and hours.",
+      text: "Hello! I'm the BAAB Real Estate assistant — free to use, right here on the site. I know our live DHA rate sheet and our listings, so ask me any price — for example \"5 Marla in Sector A\" or \"1 Kanal in Executive Block\" — or ask about our plots and houses, sectors, founder, office and hours.",
     },
   ]);
   const [input, setInput] = useState("");

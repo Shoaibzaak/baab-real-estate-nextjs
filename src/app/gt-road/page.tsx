@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { agency, dhaFacts, formatLakh, gtRoadAreas, gtRoadListings } from "@/data/projects";
+import { agency, dhaFacts, formatLakh, gtRoadAreas } from "@/data/projects";
+import { getListings } from "@/lib/listings";
 import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
 
 export default async function GtRoadPage() {
   const { priceGuide: dhaPriceGuide, sectors: dhaSectors, checkedOn, source } = await getDhaPrices();
+  const listings = await getListings();
+  const gtRoadListings = listings.filter((p) => p.zone === "GT Road Rahwali Cantt");
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA Gujranwala · Main GT Road</p>
