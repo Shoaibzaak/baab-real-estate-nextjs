@@ -10,7 +10,7 @@ const links = [
   { href: "/gt-road", label: "GT Road Rahwali Cantt" },
   { href: "/#map", label: "Map" },
   { href: "/dha-sectors", label: "DHA Sectors" },
-  { href: "/projects", label: "Projects" },
+  { href: "/dha-plots-files", label: "DHA Plots & Files" },
   { href: "/videos", label: "Videos" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },

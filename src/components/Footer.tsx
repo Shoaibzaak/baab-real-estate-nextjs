@@ -18,7 +18,7 @@ export default function Footer() {
           <h3 className="font-bold text-white">Quick Links</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/">Home</Link></li>
-            <li><Link className="hover:text-white" href="/projects">GT Road Projects</Link></li>
+            <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots &amp; Files</Link></li>
             <li><Link className="hover:text-white" href="/gt-road">GT Road Rahwali Cantt Guide</Link></li>
             <li><Link className="hover:text-white" href="/dha-sectors">DHA Sectors — Official Maps</Link></li>
             <li><Link className="hover:text-white" href="/videos">Watch on Instagram</Link></li>
@@ -33,7 +33,7 @@ export default function Footer() {
             <li><Link className="hover:text-white" href="/services">Consultancy</Link></li>
             <li><Link className="hover:text-white" href="/services">Buying</Link></li>
             <li><Link className="hover:text-white" href="/services">Selling</Link></li>
-            <li><Link className="hover:text-white" href="/projects">GT Road Side Properties</Link></li>
+            <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots &amp; Files</Link></li>
             <li><Link className="hover:text-white" href="/videos">Instagram Videos</Link></li>
           </ul>
         </div>

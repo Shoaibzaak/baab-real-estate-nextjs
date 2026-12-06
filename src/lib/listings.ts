@@ -102,6 +102,7 @@ function toProject(r: Record<string, string>): Project | null {
   const type = (r.type ?? "").trim();
   const size = (r.size ?? "").trim();
   const priceFrom = num(r.price_from_pkr);
+  const priceTo = num(r.price_to_pkr);
   if (!slug || !title || !area || !sector || !size || priceFrom === null) return null;
   if (area !== "DHA Gujranwala" && area !== "GT Road Rahwali Cantt") return null;
   const safeType: PropertyType = VALID_TYPES.includes(type as PropertyType) ? (type as PropertyType) : "Plot";
@@ -119,6 +120,7 @@ function toProject(r: Record<string, string>): Project | null {
     type: safeType,
     purpose: "buy",
     priceFrom,
+    ...(priceTo !== null ? { priceTo } : {}),
     currency: "PKR",
     configuration:
       safeType === "Plot"

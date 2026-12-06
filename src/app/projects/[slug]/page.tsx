@@ -32,7 +32,7 @@ export default async function ProjectDetail({ params }: { params: { slug: string
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:py-12">
-      <Link href="/projects" className="text-sm font-bold text-brand-600 hover:underline">← All projects</Link>
+      <Link href="/dha-plots-files" className="text-sm font-bold text-brand-600 hover:underline">← All plots &amp; files</Link>
       <div className="mt-4 grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
           {p.image ? (
