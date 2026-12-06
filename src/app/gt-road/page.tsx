@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { agency, dhaFacts, dhaPriceGuide, dhaSectors, formatLakh, gtRoadAreas, gtRoadListings } from "@/data/projects";
+import { agency, dhaFacts, formatLakh, gtRoadAreas, gtRoadListings } from "@/data/projects";
+import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
+
+export const revalidate = 3600; // Re-check the Google Sheet rate sheet every hour.
 
 export const metadata: Metadata = {
   title: "DHA Gujranwala GT Road Side — Sectors A & B, Executive Block | BAAB Real Estate",
   description:
-    "DHA Gujranwala GT Road side plots and files — Sectors A and B, Commercial Zones 1 & 2, Executive Block, Rachna Villas. Indicative prices by sector, checked 3 Dec 2026. BAAB Real Estate, Main GT Road, Rahwali Cantt.",
+    "DHA Gujranwala GT Road side plots — Sectors A and B, Commercial Zones 1 & 2, Executive Block, Rachna Villas. Indicative prices by sector, checked 7 December 2026. BAAB Real Estate, Main GT Road, Rahwali Cantt.",
 };
 
-export default function GtRoadPage() {
-  const checkedOn = dhaFacts.checkedOn;
+export default async function GtRoadPage() {
+  const { priceGuide: dhaPriceGuide, sectors: dhaSectors, checkedOn, source } = await getDhaPrices();
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA Gujranwala · Main GT Road</p>
@@ -24,21 +27,22 @@ export default function GtRoadPage() {
       </p>
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Indicative prices — checked {checkedOn}.</strong> These are asking ranges from public
-        market guides, not live quotes and not official DHA prices. Rates move daily and depend on the exact sector,
-        block, possession status, corner/park-facing position and dues. Confirm the live rate with our office on
+        <strong>Indicative prices — checked {checkedOn}.</strong> These are asking ranges from our rate sheet,
+        not live quotes and not official DHA prices. Rates move daily and depend on the exact sector,
+        block, corner/park-facing position and dues. Confirm the live rate with our office on
         WhatsApp {agency.phoneDisplay} before paying anything.
+        {source === "sheet" ? (
+          <> Prices updated from our rate sheet — last checked {checkedOn}.</>
+        ) : (
+          <> Prices from our code fallback — the rate sheet could not be read.</>
+        )}
       </div>
 
       {/* Key facts */}
-      <div className="mt-8 grid gap-4 md:grid-cols-4">
-        <div className="rounded-xl bg-brand-600 p-5 text-white">
-          <p className="text-2xl font-black text-gold-300">PKR 16.5 lakh</p>
-          <p className="mt-1 text-sm text-slate-200">from — 5 Marla residential file, the cheapest way into a DHA scheme in Punjab</p>
-        </div>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl bg-brand-600 p-5 text-white">
           <p className="text-2xl font-black text-gold-300">PKR 40 lakh</p>
-          <p className="mt-1 text-sm text-slate-200">from — a located 5 Marla plot on the GT Road side (Sector B1)</p>
+          <p className="mt-1 text-sm text-slate-200">from — a located 5 Marla plot on the GT Road side (Sector B)</p>
         </div>
         <div className="rounded-xl bg-brand-600 p-5 text-white">
           <p className="text-2xl font-black text-gold-300">3 entrances</p>
@@ -56,7 +60,6 @@ export default function GtRoadPage() {
         <ul className="mt-4 space-y-2 text-slate-600">
           <li><strong className="text-slate-900">Location:</strong> {dhaFacts.location}.</li>
           <li><strong className="text-slate-900">Size:</strong> {dhaFacts.size}.</li>
-          <li><strong className="text-slate-900">Possession:</strong> {dhaFacts.possession}.</li>
           <li><strong className="text-slate-900">Ballots:</strong> {dhaFacts.ballots}.</li>
           <li><strong className="text-slate-900">Development charges:</strong> {dhaFacts.developmentCharges}.</li>
           <li><strong className="text-slate-900">Market trend:</strong> {dhaFacts.zameenAverage}.</li>
@@ -92,11 +95,12 @@ export default function GtRoadPage() {
         </div>
       </section>
 
-      {/* Price guide */}
+      {/* Price guide — shown only when the rate sheet has guide rows */}
+      {dhaPriceGuide.length > 0 && (
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">Indicative price guide — GT Road side</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Asking ranges from public market guides, checked {checkedOn}. Not official DHA prices.
+          Asking ranges from our rate sheet, checked {checkedOn}. Not official DHA prices.
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -123,18 +127,16 @@ export default function GtRoadPage() {
           </table>
         </div>
       </section>
+      )}
 
       {/* Sectors */}
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">Prices by sector</h2>
-        <p className="mt-2 text-sm text-slate-500">The sector decides the price. P = possession, NP = non-possession.</p>
+        <p className="mt-2 text-sm text-slate-500">The sector decides the price.</p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {dhaSectors.map((s) => (
             <div key={s.sector} className="rounded-xl border p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-slate-900">{s.sector}</h3>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">{s.status}</span>
-              </div>
+              <h3 className="text-lg font-bold text-slate-900">{s.sector}</h3>
               <p className="mt-1 text-sm text-slate-500">{s.sizes}</p>
               <p className="mt-2 text-sm font-semibold text-slate-800">{s.priceNote}</p>
             </div>
@@ -186,8 +188,8 @@ export default function GtRoadPage() {
           </Link>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-left text-xs text-slate-300">
-          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")}. Prices checked {checkedOn} from those
-          public guides; Zameen.com averages via which.pk. No listing text or photo was copied from those sites.
+          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")}. Prices checked {checkedOn};
+          Zameen.com averages via which.pk. No listing text or photo was copied from those sites.
         </p>
       </section>
     </div>

@@ -27,8 +27,8 @@ export default function AboutPage() {
           <h2 className="mt-8 text-2xl font-bold text-slate-900">What We Do</h2>
           <p className="mt-3 text-slate-600">
             We provide consultancy about the best investment opportunities on the GT Road side of DHA Gujranwala.
-            We investigate profitable opportunities for our clients and keep them updated on market rates,
-            possession status and ballots — be it short-term opportunities or the long haul.
+            We investigate profitable opportunities for our clients and keep them updated on market rates
+            and ballots — be it short-term opportunities or the long haul.
             BAAB Real Estate is your one-stop shop for GT Road side property.
           </p>
           <h2 className="mt-8 text-2xl font-bold text-slate-900">Our Services</h2>

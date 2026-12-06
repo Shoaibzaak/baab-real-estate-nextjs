@@ -120,7 +120,7 @@ export default function DhaSectorsPage() {
       {/* Honesty note */}
       <div className="mt-12 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
         <strong>About these maps.</strong> Sector maps are DHA&apos;s own files on dhagwa.com — they open on
-        DHA&apos;s site, not here. Plot sizes, possession status and prices are not shown on the official maps;
+        DHA&apos;s site, not here. Plot sizes and prices are not shown on the official maps;
         for a live rate or to verify a plot, WhatsApp our office {agency.phoneDisplay} before paying anything.
       </div>
 

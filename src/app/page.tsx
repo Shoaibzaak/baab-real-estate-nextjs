@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, allListings, dhaFacts, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { agency, allListings, gtRoadAreas, nearbyPlaces, reels, services, values } from "@/data/projects";
+import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
 import InstagramReel from "@/components/InstagramReel";
 import dynamic from "next/dynamic";
@@ -8,8 +9,10 @@ const GtRoadLeafletMap = dynamic(() => import("@/components/GtRoadLeafletMap"), 
 import SearchFilter from "@/components/SearchFilter";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
-export default function Home() {
-  const checkedOn = dhaFacts.checkedOn;
+export const revalidate = 3600; // Re-check the Google Sheet rate sheet every hour.
+
+export default async function Home() {
+  const { allSectors, checkedOn } = await getDhaPrices();
   const trending = allListings.slice(0, 6);
   const featured = allListings.filter((p) => p.area === "5 Marla").slice(0, 2);
 
@@ -63,8 +66,7 @@ export default function Home() {
             <p className="text-sm font-bold uppercase tracking-widest text-gold-300">DHA Gujranwala · GT Road side</p>
             <h2 className="mt-2 text-2xl font-extrabold">Sectors A &amp; B, Executive Block — live price guide</h2>
             <p className="mt-2 max-w-xl text-slate-200">
-              5 Marla files from PKR 16.5 lakh · located 5 Marla plots from PKR 40 lakh (Sector B1) · possession live in
-              the Executive Block. Prices by sector, checked {checkedOn}.
+              Located 5 Marla plots from PKR 40 lakh (Sector B) · prices by sector, checked {checkedOn}.
             </p>
           </div>
           <Link href="/gt-road" className="shrink-0 rounded-full bg-gold-500 px-6 py-3 font-bold text-brand-900 hover:bg-gold-400">
@@ -108,7 +110,7 @@ export default function Home() {
           Switch between satellite and street view with the layer button, top right.
         </p>
         <div className="mt-6">
-          <GtRoadLeafletMap checkedOn={checkedOn} />
+          <GtRoadLeafletMap checkedOn={checkedOn} sectors={allSectors} />
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/gt-road" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">

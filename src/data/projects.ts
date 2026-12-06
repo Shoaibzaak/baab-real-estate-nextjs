@@ -9,8 +9,8 @@
  * fetches data anywhere else.
  *
  * Prices below are indicative "from" prices in PKR, taken from the
- * public DHA Gujranwala market data checked 3 Dec 2026 (see the
- * dhaPriceGuide / dhaSectors notes). Treat them as starting-price
+ * owner-supplied sector rates (7 Dec 2026, in the DHA Prices Google
+ * Sheet — see src/lib/prices.ts). Treat them as starting-price
  * guides, not live quotes. No listing or price was invented.
  */
 
@@ -58,21 +58,17 @@ const img = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
 /**
- * DHA GUJRANWALA GT ROAD SIDE — public market data, checked 2026-12-03.
- *
- * Source: the daily-updated DHA Gujranwala plot-rates board at
- * emanholdings.pk (updated 3 Dec 2026, 00:04 PKT; 80 rates across
- * 13 sectors). The official DHA Gujranwala site dhagwa.com publishes
- * no rates table in text, so rates are NOT claimed from dhagwa.com.
+ * DHA GUJRANWALA GT ROAD SIDE — sector rates supplied by the owner,
+ * 7 Dec 2026, in the DHA Prices Google Sheet (src/lib/prices.ts reads
+ * it live; these code values are the fallback if the Sheet fails).
  * Only the GT Road side rows are used here (Sectors A and B,
- * Executive Block, plus files). File prices come from the same board
- * and older public guides.
+ * Commercial Zones 1 & 2, Executive Block).
  *
- * Prices below are INDICATIVE asking ranges from those public sources.
- * They move daily and depend on the exact sector, block, possession
- * status, corner/park-facing position and dues. They are NOT live quotes
+ * Prices below are INDICATIVE asking ranges from that rate sheet.
+ * They move daily and depend on the exact sector, block,
+ * corner/park-facing position and dues. They are NOT live quotes
  * and NOT official DHA prices. Every page that shows them carries the
- * disclaimer "Indicative prices — checked 3 Dec 2026. Confirm the live
+ * disclaimer "Indicative prices — checked 7 December 2026. Confirm the live
  * rate with the office before paying anything."
  * No listing text or photo was copied from any of those sites.
  */
@@ -85,16 +81,8 @@ export interface DhaPriceRow {
   note: string;
 }
 
-export const dhaPriceGuide: DhaPriceRow[] = [
-  { size: "5 Marla", category: "Residential file (unallocated)", lowLakh: 16.5, highLakh: 17, note: "Cheapest way into any DHA scheme in Punjab" },
-  { size: "10 Marla", category: "Residential file (unallocated)", lowLakh: 29, highLakh: 31, note: "Allocation files trade higher" },
-  { size: "1 Kanal", category: "Residential file (unallocated)", lowLakh: 54, highLakh: 55, note: "Allocation files trade higher" },
-  { size: "4 Marla", category: "Commercial file", lowLakh: 82.5, highLakh: 85, note: "8 Marla commercial file ~PKR 1.6–1.7 crore" },
-  { size: "5 Marla", category: "Located residential plot — GT Road side", lowLakh: 40, highLakh: 60, note: "Sector B1 cheapest (40–45 lakh); Sector A2 dearest (52–60 lakh)" },
-  { size: "10 Marla", category: "Located residential plot — GT Road side", lowLakh: 70, highLakh: 95, note: "Sector B1 cheapest (70–78 lakh); Sector A2 dearest (85–95 lakh)" },
-  { size: "1 Kanal", category: "Located residential plot — Executive Block", lowLakh: 275, highLakh: 325, note: "Premium Executive Block, possession live" },
-  { size: "2 Kanal", category: "Located residential plot — Executive Block", lowLakh: 480, highLakh: 610, note: "Premium Executive Block, possession live" },
-];
+/** No file/plot guide rows — the owner removed the Guide table (Dec 2026). Kept as an empty list so the GT Road page hides the guide table. */
+export const dhaPriceGuide: DhaPriceRow[] = [];
 
 export interface DhaSector {
   sector: string;
@@ -103,14 +91,13 @@ export interface DhaSector {
   priceNote: string;
 }
 
-/** GT Road side sectors only — A1, A2, B1, B4, B5, Executive Block. */
+/** GT Road side sectors only — Sector A, Sector B, Commercial Zones 1 & 2, Executive Block (sector-level rates supplied by the owner, 7 Dec 2026). */
 export const dhaSectors: DhaSector[] = [
-  { sector: "Sector A1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–56 lakh · 10 Marla PKR 75–82 lakh" },
-  { sector: "Sector A2", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 52–60 lakh · 10 Marla PKR 85–95 lakh" },
-  { sector: "Sector B1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–78 lakh" },
-  { sector: "Sector B4", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 42–48 lakh · 10 Marla PKR 82–88 lakh" },
-  { sector: "Sector B5", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–52 lakh · 10 Marla PKR 80–88 lakh" },
-  { sector: "Executive Block", status: "Possession live", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore" },
+  { sector: "Sector A", status: "", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–55 lakh · 10 Marla PKR 75–95 lakh" },
+  { sector: "Sector B", status: "", sizes: "5, 10 Marla, 1 Kanal", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–85 lakh · 1 Kanal PKR 1.05–1.25 crore" },
+  { sector: "Commercial Zone 1", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–2.35 crore" },
+  { sector: "Commercial Zone 2", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–3.5 crore" },
+  { sector: "Executive Block", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.5–3 crore · 2 Kanal PKR 4–4.5 crore" },
 ];
 
 /**
@@ -118,41 +105,39 @@ export const dhaSectors: DhaSector[] = [
  * Used only for the popups on the home-page map, so visitors can see
  * every sector's indicative price. These rows are NOT listings and do
  * NOT appear in the GT Road price guide or any listing — BAAB deals in
- * the GT Road side only (dhaSectors above). Values copied from the DHA
- * Gujranwala guide, checked 3 Dec 2026 (emanholdings.pk daily board).
+ * the GT Road side only (dhaSectors above). Values from the owner-supplied
+ * sector rates, 7 Dec 2026 (DHA Prices Google Sheet).
  */
 export const dhaAllSectors: DhaSector[] = [
-  { sector: "Sector A1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–56 lakh · 10 Marla PKR 75–82 lakh" },
-  { sector: "Sector A2", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 52–60 lakh · 10 Marla PKR 85–95 lakh" },
-  { sector: "Sector B1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–78 lakh" },
-  { sector: "Sector B4", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 42–48 lakh · 10 Marla PKR 82–88 lakh" },
-  { sector: "Sector B5", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–52 lakh · 10 Marla PKR 80–88 lakh" },
-  { sector: "Sector C1", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 37–42 lakh" },
-  { sector: "Sector C2", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 35–40 lakh" },
-  { sector: "Sector C3", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 40–46 lakh" },
-  { sector: "Sector C4", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 42–48 lakh" },
-  { sector: "Sector C5", status: "Possession live", sizes: "10 Marla", priceNote: "10 Marla PKR 88–96.5 lakh" },
-  { sector: "Sector C6", status: "Non-possession", sizes: "10 Marla", priceNote: "10 Marla PKR 92 lakh–1.05 crore" },
-  { sector: "Sector D1", status: "Non-possession", sizes: "1 Kanal", priceNote: "1 Kanal PKR 1.08–1.10 crore" },
-  { sector: "Sector G", status: "Possession live", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 66–72 lakh · 1 Kanal PKR 1.05–1.22 crore" },
-  { sector: "Sector K", status: "Construction ready", sizes: "5, 8 Marla", priceNote: "5 Marla PKR 27–38 lakh — cheapest entry for a located plot" },
-  { sector: "Sector L", status: "Construction ready", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 62–73 lakh · 1 Kanal PKR 92 lakh–1.15 crore" },
-  { sector: "Sector Q", status: "Non-possession", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 42–55 lakh · 1 Kanal PKR 64–75 lakh — lowest entry for a located plot" },
-  { sector: "Executive Block", status: "Possession live", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore" },
+  { sector: "Sector A", status: "", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–55 lakh · 10 Marla PKR 75–95 lakh" },
+  { sector: "Sector B", status: "", sizes: "5, 10 Marla, 1 Kanal", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–85 lakh · 1 Kanal PKR 1.05–1.25 crore" },
+  { sector: "Sector C", status: "", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 32–55 lakh · 10 Marla PKR 95 lakh–1.05 crore" },
+  { sector: "Sector D", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 1.25–1.35 crore · 2 Kanal PKR 2.5–3 crore" },
+  { sector: "Sector E", status: "", sizes: "5, 10 Marla, 1 Kanal", priceNote: "5 Marla PKR 30–35 lakh · 10 Marla PKR 65–75 lakh · 1 Kanal PKR 1.05–1.25 crore" },
+  { sector: "Sector G", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 85 lakh–1.25 crore · 1 Kanal PKR 1.05–1.35 crore" },
+  { sector: "Sector J", status: "", sizes: "10 Marla, 1, 2 Kanal", priceNote: "10 Marla PKR 75–95 lakh · 1 Kanal PKR 1.20–1.35 crore · 2 Kanal PKR 1.5–3 crore" },
+  { sector: "Sector K", status: "", sizes: "5, 8 Marla", priceNote: "5 Marla PKR 23–35 lakh · 8 Marla PKR 46–55 lakh" },
+  { sector: "Sector L", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 65–75 lakh · 1 Kanal PKR 95 lakh–2.25 crore" },
+  { sector: "Sector M", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 72–85 lakh · 2 Kanal PKR 1.75–2.25 crore" },
+  { sector: "Sector Q", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 35–90 lakh · 1 Kanal PKR 50–55 lakh" },
+  { sector: "Executive Block", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.5–3 crore · 2 Kanal PKR 4–4.5 crore" },
+  { sector: "Commercial Zone 1", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–2.35 crore" },
+  { sector: "Commercial Zone 2 North", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–3 crore" },
+  { sector: "Commercial Zone 2 South", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–3.5 crore" },
+  { sector: "Commercial Zone 3", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.35–3.5 crore" },
 ];
 
 export const dhaFacts = {
   location: "Main GT Road (N-5), Rahwali Cantt, Gujranwala — at Chenab Gate",
   size: "About 11,000 kanal, Phase 1 — BAAB covers only the GT Road side: Sectors A & B, Commercial Zones 1 & 2, Executive Block, Rachna Villas",
-  possession: "Possession live in the Executive Block; Sectors A and B are non-possession",
   ballots:
     "3rd location ballot held late April 2026; 4th Smart Ballot on 17 September 2026 allotted plots to 2016 file holders in new blocks B6 and A2",
   developmentCharges: "Rs 13 lakh (5 Marla), Rs 18 lakh (10 Marla), Rs 32 lakh (1 Kanal) — DHA FAQ, Oct 2026",
   zameenAverage:
     "Zameen.com average asking price, Aug 2026: 5 Marla plot PKR 41.6 lakh; 10 Marla plot PKR 77.2 lakh",
-  checkedOn: "3 December 2026",
+  checkedOn: "7 December 2026",
   sources: [
-    { name: "emanholdings.pk — DHA Gujranwala daily plot rates board (updated 3 Dec 2026)", url: "https://emanholdings.pk/dha-gujranwala/plot-rates-2026" },
+    { name: "Sector rates supplied by the owner (7 December 2026)", url: "https://docs.google.com/spreadsheets/d/1UNGhN2PTgzCJayK6jAZtzALcGop-pIfgC1jM74dxXAg/edit" },
     { name: "DHA Gujranwala official site (dhagwa.com)", url: "https://www.dhagwa.com/" },
     { name: "Zameen.com average asking prices via which.pk", url: "https://which.pk/property/gujranwala/dha-gujranwala/" },
   ],
@@ -183,7 +168,7 @@ export const gtRoadAreas: GtRoadArea[] = [
     short: "A",
     blurb: "Near the Northern Entrance, adjoining Rachna Villas and Commercial Zone 1. The dearest 5 Marla sector on the GT Road side.",
     sizes: "5, 10 Marla",
-    priceNote: "5 Marla PKR 45–60 lakh · 10 Marla PKR 75–95 lakh",
+    priceNote: "5 Marla PKR 45–55 lakh · 10 Marla PKR 75–95 lakh",
   },
   {
     key: "sector-b",
@@ -191,7 +176,7 @@ export const gtRoadAreas: GtRoadArea[] = [
     short: "B",
     blurb: "Bounded by GT Road on the east and Chenab Road on the south, near the Southern Entrance. The most affordable GT Road side sector.",
     sizes: "5, 10 Marla",
-    priceNote: "5 Marla PKR 40–52 lakh · 10 Marla PKR 70–88 lakh",
+    priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–85 lakh · 1 Kanal PKR 1.05–1.25 crore",
   },
   {
     key: "commercial-zone-1",
@@ -199,7 +184,7 @@ export const gtRoadAreas: GtRoadArea[] = [
     short: "CZ1",
     blurb: "Commercial plots near the Northern Entrance, adjoining Sector A.",
     sizes: "4, 8 Marla (commercial)",
-    priceNote: "4 Marla commercial file PKR 82.5–85 lakh",
+    priceNote: "4 Marla commercial plot PKR 2.25–2.35 crore",
   },
   {
     key: "commercial-zone-2",
@@ -207,15 +192,15 @@ export const gtRoadAreas: GtRoadArea[] = [
     short: "CZ2",
     blurb: "Commercial plots on the 200-ft Main Boulevard, by the Main Entrance from GT Road.",
     sizes: "4, 8 Marla (commercial)",
-    priceNote: "4 Marla commercial file PKR 82.5–85 lakh",
+    priceNote: "4 Marla commercial plot PKR 2.25–2.35 crore",
   },
   {
     key: "executive-block",
     name: "Executive Block",
     short: "EX",
-    blurb: "Premium block on the GT Road side, adjacent to Cantt. Possession live — 1 and 2 Kanal plots.",
+    blurb: "Premium block on the GT Road side, adjacent to Cantt. 1 and 2 Kanal plots.",
     sizes: "1, 2 Kanal",
-    priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore",
+    priceNote: "1 Kanal PKR 2.5–3 crore · 2 Kanal PKR 4–4.5 crore",
   },
   {
     key: "rachna-villas",
@@ -484,9 +469,9 @@ export const reels: Reel[] = [
 ];
 
 /**
- * GT ROAD SIDE LISTINGS — plots and files only, no houses.
- * Every row comes from the A/B + Executive Block + file prices above
- * (checked 3 Dec 2026). Nothing invented.
+ * GT ROAD SIDE LISTINGS — plots only, no houses, no files.
+ * Every row comes from the A/B + Executive Block prices above
+ * (checked 7 Dec 2026). Nothing invented.
  */
 export const gtRoadListings: Project[] = [
   {
@@ -509,7 +494,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — the dearest 5 Marla block in Sector A.",
     description:
-      "A 5 Marla residential plot in Sector A1, DHA Gujranwala, on the GT Road side near the Northern Entrance. Indicative asking range PKR 45–56 lakh (checked 3 Dec 2026) — confirm the live rate with the office before paying anything.",
+      "A 5 Marla residential plot in Sector A1, DHA Gujranwala, on the GT Road side near the Northern Entrance. Indicative asking range PKR 45–55 lakh (checked 7 Dec 2026) — confirm the live rate with the office before paying anything.",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -532,7 +517,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — a full 10 Marla in Sector A1.",
     description:
-      "A 10 Marla residential plot in Sector A1, DHA Gujranwala, on the GT Road side near the Northern Entrance. Indicative asking range PKR 75–82 lakh (checked 3 Dec 2026).",
+      "A 10 Marla residential plot in Sector A1, DHA Gujranwala, on the GT Road side near the Northern Entrance. Indicative asking range PKR 75–95 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -544,7 +529,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 5200000,
+    priceFrom: 4500000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
@@ -555,7 +540,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — Sector A2, the dearest 5 Marla block.",
     description:
-      "A 5 Marla residential plot in Sector A2, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 52–60 lakh (checked 3 Dec 2026).",
+      "A 5 Marla residential plot in Sector A2, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 45–55 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -567,7 +552,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 8500000,
+    priceFrom: 7500000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
@@ -578,7 +563,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — a full 10 Marla in Sector A2.",
     description:
-      "A 10 Marla residential plot in Sector A2, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 85–95 lakh (checked 3 Dec 2026).",
+      "A 10 Marla residential plot in Sector A2, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 75–95 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -601,7 +586,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — the most affordable 5 Marla on GT Road.",
     description:
-      "A 5 Marla residential plot in Sector B1, DHA Gujranwala — Sector B is bounded by GT Road on the east and Chenab Road on the south, near the Southern Entrance. Indicative asking range PKR 40–45 lakh (checked 3 Dec 2026).",
+      "A 5 Marla residential plot in Sector B1, DHA Gujranwala — Sector B is bounded by GT Road on the east and Chenab Road on the south, near the Southern Entrance. Indicative asking range PKR 40–45 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Near Southern Entrance", "Parks nearby", "On GT Road side"],
   },
   {
@@ -624,7 +609,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — a full 10 Marla in Sector B1.",
     description:
-      "A 10 Marla residential plot in Sector B1, DHA Gujranwala, on the GT Road side near the Southern Entrance. Indicative asking range PKR 70–78 lakh (checked 3 Dec 2026).",
+      "A 10 Marla residential plot in Sector B1, DHA Gujranwala, on the GT Road side near the Southern Entrance. Indicative asking range PKR 70–85 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Near Southern Entrance", "Parks nearby", "On GT Road side"],
   },
   {
@@ -636,7 +621,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 4200000,
+    priceFrom: 4000000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
@@ -647,7 +632,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — Sector B4, near the Southern Entrance.",
     description:
-      "A 5 Marla residential plot in Sector B4, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 42–48 lakh (checked 3 Dec 2026).",
+      "A 5 Marla residential plot in Sector B4, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 40–45 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "On GT Road side"],
   },
   {
@@ -659,7 +644,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 8200000,
+    priceFrom: 7000000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
@@ -670,7 +655,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — a full 10 Marla in Sector B4.",
     description:
-      "A 10 Marla residential plot in Sector B4, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 82–88 lakh (checked 3 Dec 2026).",
+      "A 10 Marla residential plot in Sector B4, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 70–85 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "On GT Road side"],
   },
   {
@@ -682,7 +667,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 4500000,
+    priceFrom: 4000000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
@@ -693,7 +678,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — Sector B5, near the Southern Entrance.",
     description:
-      "A 5 Marla residential plot in Sector B5, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 45–52 lakh (checked 3 Dec 2026).",
+      "A 5 Marla residential plot in Sector B5, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 40–45 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "On GT Road side"],
   },
   {
@@ -705,7 +690,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 8000000,
+    priceFrom: 7000000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
@@ -716,7 +701,7 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "GT Road side — a full 10 Marla in Sector B5.",
     description:
-      "A 10 Marla residential plot in Sector B5, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 80–88 lakh (checked 3 Dec 2026).",
+      "A 10 Marla residential plot in Sector B5, DHA Gujranwala, on the GT Road side. Indicative asking range PKR 70–85 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "On GT Road side"],
   },
   {
@@ -728,7 +713,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 27500000,
+    priceFrom: 25000000,
     currency: "PKR",
     configuration: "1 Kanal Residential Plot",
     beds: "—",
@@ -737,10 +722,10 @@ export const gtRoadListings: Project[] = [
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
-    tagline: "Premium Executive Block living, possession live.",
+    tagline: "Premium Executive Block living.",
     description:
-      "A 1 Kanal residential plot in the Executive Block, DHA Gujranwala — the premium block on the GT Road side, adjacent to Cantt. Indicative asking range PKR 2.75–3.25 crore (checked 3 Dec 2026).",
-    amenities: ["Possession live", "Premium block", "Wide boulevards", "Gated DHA community"],
+      "A 1 Kanal residential plot in the Executive Block, DHA Gujranwala — the premium block on the GT Road side, adjacent to Cantt. Indicative asking range PKR 2.5–3 crore (checked 7 Dec 2026).",
+    amenities: ["Premium block", "Wide boulevards", "Gated DHA community"],
   },
   {
     slug: "dha-gujranwala-2-kanal-plot-executive-block",
@@ -751,7 +736,7 @@ export const gtRoadListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 48000000,
+    priceFrom: 40000000,
     currency: "PKR",
     configuration: "2 Kanal Residential Plot",
     beds: "—",
@@ -762,101 +747,13 @@ export const gtRoadListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "A full 2 Kanal in the premium Executive Block.",
     description:
-      "A 2 Kanal residential plot in the Executive Block, DHA Gujranwala — the premium block on the GT Road side, adjacent to Cantt. Indicative asking range PKR 4.8–6.1 crore (checked 3 Dec 2026).",
-    amenities: ["Possession live", "Premium block", "Wide boulevards", "Gated DHA community"],
+      "A 2 Kanal residential plot in the Executive Block, DHA Gujranwala — the premium block on the GT Road side, adjacent to Cantt. Indicative asking range PKR 4–4.5 crore (checked 7 Dec 2026).",
+    amenities: ["Premium block", "Wide boulevards", "Gated DHA community"],
   },
-  {
-    slug: "dha-gujranwala-5-marla-file",
-    name: "5 Marla Residential File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Plot",
-    purpose: "buy",
-    priceFrom: 1650000,
-    currency: "PKR",
-    configuration: "5 Marla Residential File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "5 Marla",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "The cheapest way into any DHA scheme in Punjab.",
-    description:
-      "A 5 Marla residential file in DHA Gujranwala (unallocated). Indicative range PKR 16.5–17 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
-  {
-    slug: "dha-gujranwala-10-marla-file",
-    name: "10 Marla Residential File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Plot",
-    purpose: "buy",
-    priceFrom: 2900000,
-    currency: "PKR",
-    configuration: "10 Marla Residential File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "10 Marla",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "A 10 Marla file at the lowest entry price.",
-    description:
-      "A 10 Marla residential file in DHA Gujranwala (unallocated). Indicative range PKR 29–31 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
-  {
-    slug: "dha-gujranwala-1-kanal-file",
-    name: "1 Kanal Residential File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Plot",
-    purpose: "buy",
-    priceFrom: 5400000,
-    currency: "PKR",
-    configuration: "1 Kanal Residential File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "1 Kanal",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "A full Kanal file at the lowest entry price.",
-    description:
-      "A 1 Kanal residential file in DHA Gujranwala (unallocated). Indicative range PKR 54–55 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
-  {
-    slug: "dha-gujranwala-4-marla-commercial-file",
-    name: "4 Marla Commercial File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Commercial",
-    purpose: "buy",
-    priceFrom: 8250000,
-    currency: "PKR",
-    configuration: "4 Marla Commercial File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "4 Marla",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "Commercial file on the GT Road side — 8 Marla ~PKR 1.6–1.7 crore.",
-    description:
-      "A 4 Marla commercial file in DHA Gujranwala (unallocated). Indicative range PKR 82.5–85 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
+
+
+
+
 ];
 
 /** Every listing on the site — GT Road side only (16). */
@@ -868,7 +765,7 @@ export const services: Service[] = [
     title: "Consultancy",
     image: img("photo-1560518883-ce09059eeffa"),
     summary:
-      "Talk to Khawaja Shoaib Lone and his team for honest advice on GT Road side plots and files — market rates, possession status, and which sector fits your budget.",
+      "Talk to Khawaja Shoaib Lone and his team for honest advice on GT Road side plots — market rates and which sector fits your budget.",
     points: [
       "Market analysis and investment trends",
       "Short-term and long-term investment advice",

@@ -76,7 +76,7 @@ export function answerQuestion(raw: string): string {
 
   // Cheapest / best
   if (q.includes("cheapest") || q.includes("lowest price") || q.includes("low budget") || q.includes("affordable")) {
-    return `The cheapest entry points on the GT Road side (indicative, checked ${CHECKED_ON}):\n• DHA Gujranwala — 5 Marla file from PKR 16.5 lakh\n• Sector B1 — located 5 Marla plot from PKR 40 lakh\n• Sector B4 — located 5 Marla plot from PKR 42 lakh\n• Sector A1 — located 5 Marla plot from PKR 45 lakh\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
+    return `The cheapest entry points on the GT Road side (indicative, checked ${CHECKED_ON}):\n• Sector B — located 5 Marla plot from PKR 40 lakh\n• Sector A — located 5 Marla plot from PKR 45 lakh\n• Executive Block — 1 Kanal plot from PKR 2.5 crore\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
   }
 
   // GT Road sectors
@@ -84,7 +84,7 @@ export function answerQuestion(raw: string): string {
     const hit = gtRoadAreas.find((a) => q.includes(a.name.toLowerCase()));
     if (hit) return `${hit.name} — ${hit.blurb}\nSizes: ${hit.sizes}.\nIndicative prices: ${hit.priceNote}.${DISCLAIMER}\n\nFull guide: /gt-road`;
     return `GT Road side sectors (checked ${CHECKED_ON}):\n` +
-      dhaSectors.map((s) => `• ${s.sector} — ${s.status}, ${s.sizes}: ${s.priceNote}`).join("\n") +
+      dhaSectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
       `${DISCLAIMER}\n\nFull guide: /gt-road`;
   }
   if (q.includes("gt road") || q.includes("gt-road")) {
@@ -102,17 +102,14 @@ export function answerQuestion(raw: string): string {
           `${DISCLAIMER}\n\nFull sector table: /gt-road`;
       }
     }
-    if (q.includes("file")) {
-      return `DHA Gujranwala files (unallocated, indicative, checked ${CHECKED_ON}):\n• 5 Marla file: PKR 16.5–17 lakh\n• 10 Marla file: PKR 29–31 lakh\n• 1 Kanal file: PKR 54–55 lakh\n• 4 Marla commercial file: PKR 82.5–85 lakh\nA file is NOT a located plot. Verify allocation, dues and transfer status with DHA before paying token money.`;
-    }
-    return `DHA Gujranwala GT Road side is on Main GT Road (N-5) near Rahwali Cantt at Chenab Gate. We cover Sectors A and B, Commercial Zones 1 & 2, Executive Block and Rachna Villas. Possession is live in the Executive Block. 5 Marla files from PKR 16.5 lakh, located 5 Marla plots from PKR 40 lakh (Sector B1).${DISCLAIMER}\n\nFull price guide by sector: /gt-road — and our office is on Main GT Road, Rahwali Cantt.`;
+    return `DHA Gujranwala GT Road side is on Main GT Road (N-5) near Rahwali Cantt at Chenab Gate. We cover Sectors A and B, Commercial Zones 1 & 2, Executive Block and Rachna Villas. Located 5 Marla plots from PKR 40 lakh (Sector B).${DISCLAIMER}\n\nFull price guide by sector: /gt-road — and our office is on Main GT Road, Rahwali Cantt.`;
   }
 
   // Generic price question for a named listing
   if (q.includes("price") || q.includes("cost") || q.includes("rate") || q.includes("how much")) {
     const hit = allListings.find((p) => q.includes(p.name.toLowerCase().split(",")[0].toLowerCase()));
     if (hit) return projectAnswer(hit.name);
-    return `Prices depend on the sector and size. A few starting points (indicative, checked ${CHECKED_ON}):\n• 5 Marla file — PKR 16.5 lakh\n• Sector B1 5 Marla plot — PKR 40 lakh\n• Sector A1 5 Marla plot — PKR 45 lakh\n• Executive Block 1 Kanal plot — PKR 2.75 crore\nTell me the sector and size (for example "10 Marla in Sector B") and I will give you the exact range.`;
+    return `Prices depend on the sector and size. A few starting points (indicative, checked ${CHECKED_ON}):\n• Sector B 5 Marla plot — PKR 40 lakh\n• Sector A 5 Marla plot — PKR 45 lakh\n• Executive Block 1 Kanal plot — PKR 2.5 crore\nTell me the sector and size (for example "10 Marla in Sector B") and I will give you the exact range.`;
   }
 
   // Services
@@ -120,7 +117,7 @@ export function answerQuestion(raw: string): string {
     return `We offer three services:\n${services.map((s) => `• ${s.title}: ${s.summary}`).join("\n")}\n\nMore detail: /services — or WhatsApp ${agency.phoneDisplay} with your requirement.`;
   }
   if (q.includes("plot") || q.includes("file") || q.includes("house") || q.includes("apartment")) {
-    return `We have ${allListings.length} listings on the site right now — plots and files on the GT Road side of DHA Gujranwala only. Use the search on the home page, or tell me the sector and size (for example "5 Marla plot in Sector B") and I will find it for you.`;
+    return `We have ${allListings.length} listings on the site right now — plots on the GT Road side of DHA Gujranwala only. Use the search on the home page, or tell me the sector and size (for example "5 Marla plot in Sector B") and I will find it for you.`;
   }
 
   // Fallback — honest, no invention
