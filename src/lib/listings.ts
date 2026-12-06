@@ -1,14 +1,19 @@
 /**
  * LISTINGS — Google Sheet source (free, no API key).
  *
- * The properties for sale on the site live in the SAME Google Sheet as the
- * DHA prices — tab "Listings". When a realtor has a plot, house or file to
- * sell, they add one row to that tab and the site shows it within the hour
- * (fetch revalidate: 3600 + page revalidate). No code change, no redeploy.
+ * The properties for sale on the site live in a SEPARATE Google Sheet —
+ * "BAAB Real Estate — Listings", tab "Listings". When a realtor has a plot,
+ * house or file to sell, they add one row to that tab and the site shows
+ * it within the hour (fetch revalidate: 3600 + page revalidate). No code
+ * change, no redeploy.
  *
  * The site reads the tab's published CSV. The URL comes from the env var
- * NEXT_PUBLIC_LISTINGS_CSV_URL when set, otherwise it is derived from
- * NEXT_PUBLIC_DHA_PRICES_CSV_URL by swapping the tab name to "Listings".
+ * NEXT_PUBLIC_LISTINGS_CSV_URL when set, otherwise it falls back to the
+ * "BAAB Real Estate — Listings" sheet's gviz CSV URL below.
+ *
+ * NOTE: the listings used to live as a tab in the DHA Sector Pricing
+ * Ranges sheet (7 Dec 2026). They were moved to this separate sheet the
+ * same day so the client edits his own inventory in one place.
  *
  * FALLBACK: if the env var is not set, the fetch fails, or the Sheet is
  * empty/badly formed, this returns the listings baked into the code
@@ -35,10 +40,9 @@
 
 import { allListings, type Project, type PropertyType } from "@/data/projects";
 
-const PRICES_CSV_URL = process.env.NEXT_PUBLIC_DHA_PRICES_CSV_URL;
 const LISTINGS_CSV_URL =
   process.env.NEXT_PUBLIC_LISTINGS_CSV_URL ??
-  (PRICES_CSV_URL ? PRICES_CSV_URL.replace(/sheet=[^&]*/, "sheet=Listings") : undefined);
+  "https://docs.google.com/spreadsheets/d/1XWF8HG8mTu8gJU29ad6OOE8IS7vmCF9HiTwFlAQo5xA/gviz/tq?tqx=out:csv&sheet=Listings";
 
 /** Minimal CSV parser: handles quoted fields and commas inside quotes. */
 function parseCsv(text: string): string[][] {
