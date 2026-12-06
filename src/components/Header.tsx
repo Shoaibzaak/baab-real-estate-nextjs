@@ -7,10 +7,10 @@ import { agency, allListings } from "@/data/projects";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/gt-road", label: "GT Road Rahwali Cantt" },
+  { href: "/dha-plots-files", label: "DHA Plots & Files" },
   { href: "/#map", label: "Map" },
   { href: "/dha-sectors", label: "DHA Sectors" },
-  { href: "/dha-plots-files", label: "DHA Plots & Files" },
+  { href: "/gt-road", label: "GT Road Rahwali Cantt" },
   { href: "/videos", label: "Videos" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
