@@ -66,13 +66,13 @@ export default async function Home() {
         <div className="flex flex-col items-start justify-between gap-4 rounded-[24px] bg-brand-600 px-6 py-8 text-white shadow-xl ring-1 ring-gold-500/40 md:flex-row md:items-center md:px-10">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-gold-300">DHA Gujranwala · GT Road side</p>
-            <h2 className="mt-2 text-2xl font-extrabold">Sectors A &amp; B, Executive Block — live price guide</h2>
+            <h2 className="mt-2 text-2xl font-extrabold">Sectors A &amp; B, Executive Block — plots &amp; files</h2>
             <p className="mt-2 max-w-xl text-slate-200">
               Located 5 Marla plots from PKR 40 lakh (Sector B) · prices by sector, checked {checkedOn}.
             </p>
           </div>
           <Link href="/gt-road" className="shrink-0 rounded-full bg-gold-500 px-6 py-3 font-bold text-brand-900 hover:bg-gold-400">
-            See GT Road Guide →
+            See GT Road plots &amp; files →
           </Link>
         </div>
       </section>
@@ -94,7 +94,7 @@ export default async function Home() {
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/gt-road" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
-            See the full GT Road price guide →
+            See GT Road plots &amp; files →
           </Link>
           <Link href="/dha-sectors" className="inline-block rounded-full border-2 border-brand-600 px-6 py-3 font-bold text-brand-600 hover:bg-brand-50">
             All DHA sectors &amp; official maps →

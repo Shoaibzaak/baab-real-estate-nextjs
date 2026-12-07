@@ -19,7 +19,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/">Home</Link></li>
             <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots &amp; Files</Link></li>
-            <li><Link className="hover:text-white" href="/gt-road">GT Road Rahwali Cantt Guide</Link></li>
+            <li><Link className="hover:text-white" href="/gt-road">GT Road Plots & Files</Link></li>
             <li><Link className="hover:text-white" href="/dha-sectors">DHA Sectors — Official Maps</Link></li>
             <li><Link className="hover:text-white" href="/videos">Watch on Instagram</Link></li>
             <li><Link className="hover:text-white" href="/services">Services</Link></li>

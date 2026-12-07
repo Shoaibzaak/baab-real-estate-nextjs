@@ -17,7 +17,7 @@ export default async function ProjectsPage() {
         Plots, houses and files in DHA Gujranwala and on the GT Road side, Rahwali Cantt. Prices are indicative starting prices — WhatsApp us for the latest availability and payment plans.
       </p>
       <p className="mt-3">
-        <a href="/gt-road" className="font-bold text-brand-600 hover:underline">See the GT Road price guide →</a>
+        <a href="/gt-road" className="font-bold text-brand-600 hover:underline">See GT Road plots & files →</a>
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {listings.map((p) => (

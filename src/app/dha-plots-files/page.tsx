@@ -36,7 +36,7 @@ export default async function DhaPlotsFilesPage() {
         ranges from our DHA rate sheet — WhatsApp us for the latest availability before you visit.
       </p>
       <p className="mt-3">
-        <Link href="/gt-road" className="font-bold text-brand-600 hover:underline">See the GT Road price guide →</Link>
+        <Link href="/gt-road" className="font-bold text-brand-600 hover:underline">See GT Road plots &amp; files →</Link>
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-[20px] border border-slate-200 bg-white shadow-sm">

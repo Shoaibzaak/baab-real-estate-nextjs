@@ -179,7 +179,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         if (lines.length > 0) {
           const isGtRoad = (name: string) => sectors.some((x) => name === x.sector || name.startsWith(`${x.sector} `));
           const allGtRoad = rows.every((row) => isGtRoad(row.sector));
-          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} Full guide: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
+          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
         }
         return `We don't have a ${wantSize} rate listed for ${wantSector} in our rate sheet right now. WhatsApp ${agency.phoneDisplay} with the sector and size and the office will check the live rate for you.`;
       }
@@ -188,7 +188,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     if (wantSize && !wantSector) {
       const lines = sizeAcrossSectors(sectors, wantSize);
       if (lines.length > 0) {
-        return `${wantSize} plots on the GT Road side (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
+        return `${wantSize} plots on the GT Road side (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nGT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
       }
       const ref = sizeAcrossSectors(allSectors, wantSize);
       if (ref.length > 0) {
@@ -201,7 +201,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         allSectors.find((x) => x.sector.startsWith(wantSector));
       if (row) {
         const gtRoad = sectors.some((x) => row.sector === x.sector || row.sector.startsWith(`${x.sector} `));
-        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} Full guide: /gt-road.`;
+        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road.`;
       }
     }
   }
@@ -209,13 +209,13 @@ export function answerQuestion(raw: string, data?: PriceData): string {
   // GT Road sectors
   if (q.includes("sector")) {
     const hit = gtRoadAreas.find((a) => q.includes(a.name.toLowerCase()));
-    if (hit) return `${hit.name} — ${hit.blurb}\nSizes: ${hit.sizes}.\nIndicative prices: ${hit.priceNote}.${disclaimer}\n\nFull guide: /gt-road`;
+    if (hit) return `${hit.name} — ${hit.blurb}\nSizes: ${hit.sizes}.\nIndicative prices: ${hit.priceNote}.${disclaimer}\n\nGT Road plots & files: /gt-road`;
     return `GT Road side sectors (checked ${checkedOn}):\n` +
       dhaSectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
-      `${disclaimer}\n\nFull guide: /gt-road`;
+      `${disclaimer}\n\nGT Road plots & files: /gt-road`;
   }
   if (q.includes("gt road") || q.includes("gt-road")) {
-    return `We list properties across DHA Gujranwala, including the GT Road side:\n${gtRoadAreas.map((a) => `• ${a.name} — ${a.blurb}`).join("\n")}\n\nThree entrances, all from GT Road: Northern, Main (near Commercial Zone 2, onto the 200-ft Main Boulevard) and Southern (near Sector B). Full guide: /gt-road`;
+    return `We list properties across DHA Gujranwala, including the GT Road side:\n${gtRoadAreas.map((a) => `• ${a.name} — ${a.blurb}`).join("\n")}\n\nThree entrances, all from GT Road: Northern, Main (near Commercial Zone 2, onto the 200-ft Main Boulevard) and Southern (near Sector B). GT Road plots & files: /gt-road`;
   }
 
   // DHA price questions
@@ -226,10 +226,10 @@ export function answerQuestion(raw: string, data?: PriceData): string {
       if (lines.length > 0) {
         return `DHA Gujranwala — ${size} (indicative, checked ${checkedOn}):\n` +
           lines.join("\n") +
-          `${disclaimer}\n\nFull sector table: /gt-road`;
+          `${disclaimer}\n\nGT Road plots & files: /gt-road`;
       }
     }
-    return `DHA Gujranwala GT Road side is on Main GT Road (N-5) near Rahwali Cantt at Chenab Gate. We cover Sectors A and B, Commercial Zones 1 & 2, Executive Block and Rachna Villas. Located 5 Marla plots from PKR 40 lakh (Sector B).${disclaimer}\n\nFull price guide by sector: /gt-road — and our office is on Main GT Road, Rahwali Cantt.`;
+    return `DHA Gujranwala GT Road side is on Main GT Road (N-5) near Rahwali Cantt at Chenab Gate. We cover Sectors A and B, Commercial Zones 1 & 2, Executive Block and Rachna Villas. Located 5 Marla plots from PKR 40 lakh (Sector B).${disclaimer}\n\nGT Road plots & files: /gt-road — and our office is on Main GT Road, Rahwali Cantt.`;
   }
 
   // Generic price question for a named listing
