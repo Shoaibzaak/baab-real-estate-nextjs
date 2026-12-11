@@ -39,11 +39,11 @@ export default function DhaRangesTable({ sectors }: { sectors: DhaSector[] }) {
   );
 
   return (
-    <section className="mt-14">
+    <section>
       <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA sector price ranges</p>
-      <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
+      <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
         All DHA sector price ranges
-      </h2>
+      </h1>
       <p className="mt-2 max-w-2xl text-slate-600">
         Every sector&apos;s indicative price range from our DHA Sector Pricing Ranges sheet — filter by sector
         or size to find the range you want.
@@ -85,37 +85,59 @@ export default function DhaRangesTable({ sectors }: { sectors: DhaSector[] }) {
           <p className="mt-1 text-sm text-slate-500">Try a different sector or size.</p>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-[20px] border border-slate-200 bg-white shadow-sm">
-          <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b-2 border-brand-900/20 bg-brand-900 text-white">
-                <th className="px-4 py-3 font-bold">Sector</th>
-                <th className="px-4 py-3 font-bold">Sizes</th>
-                <th className="px-4 py-3 font-bold">Price Range</th>
-                <th className="px-4 py-3 font-bold">Enquire</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((s) => (
-                <tr key={s.sector} className="border-b border-slate-200 align-top transition hover:bg-brand-50/60">
-                  <td className="whitespace-nowrap px-4 py-4 font-bold text-slate-900">{s.sector}</td>
-                  <td className="whitespace-nowrap px-4 py-4 text-slate-700">{s.sizes}</td>
-                  <td className="px-4 py-4 font-bold text-slate-900">{s.priceNote}</td>
-                  <td className="whitespace-nowrap px-4 py-4">
-                    <a
-                      href={`https://wa.me/${agency.whatsappNumber}?text=${encodeURIComponent(`Hello BAAB Real Estate, I want the live rate for ${s.sector} (${s.priceNote}).`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block rounded-full bg-green-600 px-4 py-2 text-xs font-bold text-white hover:bg-green-700"
-                    >
-                      WhatsApp →
-                    </a>
-                  </td>
+        <>
+          {/* Mobile: stacked cards — no sideways scrolling, WhatsApp on every row */}
+          <div className="mt-6 space-y-4 md:hidden">
+            {filtered.map((s) => (
+              <div key={s.sector} className="rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="text-lg font-bold text-slate-900">{s.sector}</h3>
+                <p className="mt-1 text-sm text-slate-600">{s.sizes}</p>
+                <p className="mt-2 text-base font-black leading-snug text-slate-900">{s.priceNote}</p>
+                <a
+                  href={`https://wa.me/${agency.whatsappNumber}?text=${encodeURIComponent(`Hello BAAB Real Estate, I want the live rate for ${s.sector} (${s.priceNote}).`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block rounded-full bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"
+                >
+                  WhatsApp →
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: table */}
+          <div className="mt-6 hidden overflow-x-auto rounded-[20px] border border-slate-200 bg-white shadow-sm md:block">
+            <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b-2 border-brand-900/20 bg-brand-900 text-white">
+                  <th className="px-4 py-3 font-bold">Sector</th>
+                  <th className="px-4 py-3 font-bold">Sizes</th>
+                  <th className="px-4 py-3 font-bold">Price Range</th>
+                  <th className="px-4 py-3 font-bold">Enquire</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {filtered.map((s) => (
+                  <tr key={s.sector} className="border-b border-slate-200 align-top transition hover:bg-brand-50/60">
+                    <td className="whitespace-nowrap px-4 py-4 font-bold text-slate-900">{s.sector}</td>
+                    <td className="whitespace-nowrap px-4 py-4 text-slate-700">{s.sizes}</td>
+                    <td className="px-4 py-4 font-bold text-slate-900">{s.priceNote}</td>
+                    <td className="whitespace-nowrap px-4 py-4">
+                      <a
+                        href={`https://wa.me/${agency.whatsappNumber}?text=${encodeURIComponent(`Hello BAAB Real Estate, I want the live rate for ${s.sector} (${s.priceNote}).`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block rounded-full bg-green-600 px-4 py-2 text-xs font-bold text-white hover:bg-green-700"
+                      >
+                        WhatsApp →
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );
