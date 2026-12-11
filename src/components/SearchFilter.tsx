@@ -103,7 +103,7 @@ export default function SearchFilter({ listings, variant = "page" }: { listings:
           {variant === "hero" && filtered.length > 6 && (
             <div className="mt-6 text-center">
               <Link href="/dha-plots-files" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
-                View all {filtered.length} properties →
+                See all DHA sector price ranges →
               </Link>
             </div>
           )}

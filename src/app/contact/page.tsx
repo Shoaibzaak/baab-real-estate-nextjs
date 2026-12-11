@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { agency, team } from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
@@ -19,6 +20,7 @@ export default function ContactPage() {
           <div className="space-y-4 rounded-[24px] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80">
             <p><strong>Office:</strong> {agency.address}</p>
             <p><strong>Phone / WhatsApp:</strong> {agency.phoneDisplay}</p>
+            <p><strong>Email:</strong> <a className="text-brand-600 hover:underline" href={`mailto:${agency.email}`}>{agency.email}</a></p>
             <p><strong>Instagram:</strong> <a className="text-brand-600 hover:underline" href={agency.instagram} target="_blank" rel="noopener noreferrer">@dhagujranwala_baab_real_estate</a></p>
             <p><strong>Hours:</strong> {agency.hours}</p>
             <WhatsAppCta message="Hello BAAB Real Estate, I want to ask about a property on the GT Road side of DHA Gujranwala." />
@@ -45,9 +47,19 @@ export default function ContactPage() {
             <div className="mt-4 space-y-4">
               {team.map((m) => (
                 <div key={m.name} className="flex gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-black text-gold-300">
-                    {m.initials}
-                  </span>
+                  {m.photo ? (
+                    <Image
+                      src={m.photo}
+                      alt={`${m.name} — ${m.role}, BAAB Real Estate`}
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-gold-500"
+                    />
+                  ) : (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-black text-gold-300">
+                      {m.initials}
+                    </span>
+                  )}
                   <div>
                     <p className="font-bold text-slate-900">{m.name} <span className="font-semibold text-gold-600">· {m.role}</span></p>
                     <p className="text-sm text-slate-600">{m.bio}</p>

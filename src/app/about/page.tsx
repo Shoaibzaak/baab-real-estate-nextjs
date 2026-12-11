@@ -51,6 +51,7 @@ export default function AboutPage() {
             <p className="mt-2 text-sm text-slate-300">{agency.address}</p>
             <p className="mt-1 text-sm text-slate-300">{agency.hours}</p>
             <p className="mt-1 text-sm text-slate-300">WhatsApp: {agency.phoneDisplay}</p>
+            <p className="mt-1 text-sm text-slate-300">Email: <a className="text-gold-300 hover:text-white hover:underline" href={`mailto:${agency.email}`}>{agency.email}</a></p>
             <Link href="/contact" className="mt-4 inline-block rounded-full bg-gold-500 px-5 py-2.5 font-bold text-brand-900 hover:bg-gold-400">Visit or call us →</Link>
           </div>
         </div>
@@ -59,9 +60,19 @@ export default function AboutPage() {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {team.map((m) => (
           <div key={m.name} className="flex gap-5 rounded-2xl border bg-white p-6 shadow-sm">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xl font-black text-gold-300">
-              {m.initials}
-            </span>
+            {m.photo ? (
+              <Image
+                src={m.photo}
+                alt={`${m.name} — ${m.role}, BAAB Real Estate`}
+                width={96}
+                height={96}
+                className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-gold-500"
+              />
+            ) : (
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xl font-black text-gold-300">
+                {m.initials}
+              </span>
+            )}
             <div>
               <h3 className="text-lg font-bold text-slate-900">{m.name}</h3>
               <p className="text-sm font-bold text-gold-600">{m.role}</p>

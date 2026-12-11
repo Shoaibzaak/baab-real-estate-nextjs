@@ -688,7 +688,8 @@ export const agency = {
   // If this is ever emptied, the button falls back to the /contact page
   // instead of a broken wa.me link.
   whatsappNumber: "923344614710",
-  // No email on file — do not invent one. Email is omitted from the site.
+  // Business email from the BAAB Instagram profile, confirmed by the user 2026-12-12.
+  email: "k96255835@gmail.com",
   address: "Main GT Road, Rahwali Cantt, Gujranwala, Pakistan (near Breakout)",
   addressShort: "Main GT Road, Rahwali Cantt",
   hours: "Open 7 days a week",
@@ -704,6 +705,8 @@ export interface TeamMember {
   bio: string;
   phoneDisplay?: string;
   phone?: string;
+  /** Photo in public/ — shown on the About page instead of the initials circle. */
+  photo?: string;
 }
 
 export const team: TeamMember[] = [
@@ -713,6 +716,7 @@ export const team: TeamMember[] = [
     initials: "KS",
     phoneDisplay: "+92 334 4614710",
     phone: "923344614710",
+    photo: "/khawaja-shoaib-lone.jpg",
     bio: "Founder of BAAB Real Estate — Realtors & Builders on Main GT Road, Rahwali Cantt. He deals in DHA Gujranwala GT Road side plots and files, and leads every deal from first call to final transfer.",
   },
 ];

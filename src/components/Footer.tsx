@@ -42,6 +42,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li>{agency.address}</li>
             <li>{agency.phoneDisplay}</li>
+            <li><a className="hover:text-white" href={`mailto:${agency.email}`}>{agency.email}</a></li>
             <li><a className="hover:text-white" href={agency.instagram} target="_blank" rel="noopener noreferrer">Instagram: @dhagujranwala_baab_real_estate</a></li>
             <li>{agency.hours}</li>
             <li className="pt-1 text-xs text-slate-400">WhatsApp: {agency.phoneDisplay} — tap the green WhatsApp button on any page.</li>
