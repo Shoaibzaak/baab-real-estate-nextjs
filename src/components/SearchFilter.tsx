@@ -15,7 +15,7 @@ const MAX_BUDGETS = [
 
 export default function SearchFilter({ listings, variant = "page" }: { listings: Project[]; variant?: "page" | "hero" }) {
   const [purpose, setPurpose] = useState<"buy" | "rent" | "all">("buy");
-  const [zone, setZone] = useState<"All" | Project["zone"]>("All");
+  const [zone, setZone] = useState<"All" | Project["zone"]>("DHA Gujranwala");
   const [type, setType] = useState<"All" | PropertyType>("All");
   const [query, setQuery] = useState("");
   const [maxBudget, setMaxBudget] = useState(0);

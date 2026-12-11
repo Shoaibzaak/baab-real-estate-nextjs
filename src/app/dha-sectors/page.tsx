@@ -10,9 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function DhaSectorsPage() {
-  const gtRoad = dhaOfficialMaps.filter((s) => s.baabDeals);
-  const reference = dhaOfficialMaps.filter((s) => !s.baabDeals);
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-sm font-bold uppercase tracking-widest text-gold-600">DHA Gujranwala · Official maps</p>
@@ -31,10 +28,10 @@ export default function DhaSectorsPage() {
         DHA, and no map image is copied onto this site.
       </p>
       <p className="mt-3 max-w-3xl text-slate-600">
-        <strong className="text-slate-900">BAAB Real Estate deals only in the GT Road side</strong> — Sectors A
-        and B, Commercial Zones 1 &amp; 2, Executive Block and Rachna Villas. Every other sector below is shown{" "}
-        <strong className="text-slate-900">for reference</strong>, so you can find your way around the whole
-        of DHA Gujranwala before you ask us about a plot.
+        Sectors marked <strong className="text-slate-900">★ BAAB deals here</strong> are the GT Road-side
+        sectors we cover — Sectors A and B, Commercial Zones 1 &amp; 2, Executive Block and Rachna Villas.
+        Every other sector is shown <strong className="text-slate-900">for reference</strong>, so you can find
+        your way around the whole of DHA Gujranwala before you ask us about a plot.
       </p>
 
       {/* Provisional Master Plan — the full DHA map */}
@@ -56,51 +53,26 @@ export default function DhaSectorsPage() {
         </a>
       </section>
 
-      {/* GT Road side — BAAB deals here */}
+      {/* Every DHA sector & zone — one list, with official maps */}
       <section className="mt-12">
-        <h2 className="text-2xl font-extrabold text-slate-900">GT Road side — BAAB deals here</h2>
+        <h2 className="text-2xl font-extrabold text-slate-900">DHA sectors — every sector &amp; zone</h2>
         <p className="mt-2 text-sm text-slate-500">
-          The six GT Road side areas we cover. Ask us for the live rate on any of these.
+          All 20 sectors and zones of DHA Gujranwala, each with its official map on dhagwa.com.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {gtRoad.map((s) => (
-            <div key={s.name} className="rounded-xl border border-gold-500/60 bg-white p-5 shadow-sm ring-1 ring-gold-500/20">
+          {dhaOfficialMaps.map((s) => (
+            <div key={s.name} className={`rounded-xl border bg-white p-5 shadow-sm ${s.baabDeals ? "border-gold-500/60 ring-1 ring-gold-500/20" : ""}`}>
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-lg font-bold text-slate-900">{s.name}</h3>
-                <span className="shrink-0 rounded-full bg-gold-500 px-3 py-1 text-xs font-black text-brand-900">
-                  ★ BAAB deals here
-                </span>
-              </div>
-              <p className="mt-1 text-xs font-bold uppercase tracking-wide text-gold-600">{s.kind}</p>
-              <p className="mt-2 text-sm text-slate-600">{s.note}</p>
-              <a
-                href={s.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block font-bold text-brand-600 hover:underline"
-              >
-                {s.mapLabel} →
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* All other sectors — for reference */}
-      <section className="mt-12">
-        <h2 className="text-2xl font-extrabold text-slate-900">All other sectors &amp; zones — for reference</h2>
-        <p className="mt-2 text-sm text-slate-500">
-          The rest of DHA Gujranwala, from the same official page. BAAB does not deal in these areas — they are
-          listed here so you can see the whole scheme and find the right official map.
-        </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {reference.map((s) => (
-            <div key={s.name} className="rounded-xl border bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-900">{s.name}</h3>
-                <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
-                  For reference
-                </span>
+                {s.baabDeals ? (
+                  <span className="shrink-0 rounded-full bg-gold-500 px-3 py-1 text-xs font-black text-brand-900">
+                    ★ BAAB deals here
+                  </span>
+                ) : (
+                  <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+                    For reference
+                  </span>
+                )}
               </div>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-gold-600">{s.kind}</p>
               <p className="mt-2 text-sm text-slate-600">{s.note}</p>

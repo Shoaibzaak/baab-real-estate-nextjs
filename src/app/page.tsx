@@ -3,7 +3,6 @@ import Link from "next/link";
 import { agency, nearbyPlaces, reels, services, values } from "@/data/projects";
 import { getListings } from "@/lib/listings";
 import { getDhaPrices } from "@/lib/prices";
-import ProjectCard from "@/components/ProjectCard";
 import InstagramReel from "@/components/InstagramReel";
 import dynamic from "next/dynamic";
 const GtRoadLeafletMap = dynamic(() => import("@/components/GtRoadLeafletMap"), { ssr: false });
@@ -13,10 +12,9 @@ import { WhatsAppCta } from "@/components/WhatsAppButton";
 export const revalidate = 3600; // Re-check the Google Sheet rate sheet every hour.
 
 export default async function Home() {
-  const { allSectors, checkedOn } = await getDhaPrices();
+  const { allSectors, sectors } = await getDhaPrices();
   const listings = await getListings();
-  const trending = listings.slice(0, 6);
-  const featured = listings.filter((p) => p.area === "5 Marla").slice(0, 2);
+  const commercial = sectors.filter((s) => s.sector.startsWith("Commercial Zone"));
 
   return (
     <>
@@ -68,7 +66,7 @@ export default async function Home() {
             <p className="text-sm font-bold uppercase tracking-widest text-gold-300">DHA Gujranwala · GT Road side</p>
             <h2 className="mt-2 text-2xl font-extrabold">Sectors A &amp; B, Executive Block — plots &amp; files</h2>
             <p className="mt-2 max-w-xl text-slate-200">
-              Located 5 Marla plots from PKR 40 lakh (Sector B) · prices by sector, checked {checkedOn}.
+              Located 5 Marla plots from PKR 40 lakh (Sector B) · prices by sector.
             </p>
           </div>
           <Link href="/gt-road" className="shrink-0 rounded-full bg-gold-500 px-6 py-3 font-bold text-brand-900 hover:bg-gold-400">
@@ -86,11 +84,11 @@ export default async function Home() {
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Find a sector first, then the price. Tap any marker on the interactive map
-          below to see its plot sizes and indicative prices, checked {checkedOn}.
+          below to see its plot sizes and indicative prices.
           Switch between satellite and street view with the layer button, top right.
         </p>
         <div className="mt-6">
-          <GtRoadLeafletMap checkedOn={checkedOn} sectors={allSectors} />
+          <GtRoadLeafletMap sectors={allSectors} />
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/gt-road" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -160,23 +158,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Trending Projects */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-gold-600">Trending Projects</p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Most in-demand right now</h2>
-            <p className="mt-2 text-slate-500">Hand-picked plots and houses — priced from our rate sheet, verified by our office.</p>
-          </div>
-          <Link href="/dha-plots-files" className="hidden font-bold text-brand-600 hover:underline md:block">View all plots &amp; files →</Link>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {trending.slice(0, 6).map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
-      </section>
-
       {/* Values */}
       <section className="bg-brand-900 py-16 text-white md:py-20">
         <div className="mx-auto max-w-7xl px-4">
@@ -234,14 +215,31 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Featured */}
+      {/* Featured — commercial plots ranges */}
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-sm font-bold uppercase tracking-widest text-gold-600">Featured</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">5 Marla plots — the most asked-for size</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {featured.slice(0, 2).map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">Commercial plots — premium ranges</h2>
+          <p className="mt-2 max-w-2xl text-slate-500">
+            4 Marla commercial plots on Main GT Road and the Main Boulevard — the highest-demand commercial
+            ranges in DHA Gujranwala, from our DHA sector rate sheet.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {commercial.map((c) => (
+              <article key={c.sector} className="rounded-[20px] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80">
+                <p className="text-xs font-bold uppercase tracking-widest text-gold-600">Commercial plot · {c.sizes}</p>
+                <h3 className="mt-2 text-xl font-extrabold text-slate-900">{c.sector}</h3>
+                <p className="mt-2 text-2xl font-black tracking-tight text-brand-600">{c.priceNote}</p>
+                <p className="mt-2 text-sm text-slate-500">Indicative sector range — WhatsApp us for the live rate and availability.</p>
+                <a
+                  href={`https://wa.me/${agency.whatsappNumber}?text=${encodeURIComponent(`Hello BAAB Real Estate, I want the live rate for a commercial plot in ${c.sector} (${c.priceNote}).`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block rounded-full bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"
+                >
+                  WhatsApp →
+                </a>
+              </article>
             ))}
           </div>
         </div>

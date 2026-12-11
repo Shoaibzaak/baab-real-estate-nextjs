@@ -73,7 +73,7 @@ const PINS: SectorPin[] = [
   { key: "cz3", label: "Commercial Zone 3", short: "CZ3", lat: 32.2815, lon: 74.13, status: "unknown", match: "Commercial Zone 3", blurb: "Commercial plots on Main Boulevard, next to the Executive Block" },
 ];
 
-function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
+function popupHtml(pin: SectorPin, dhaSectors: DhaSector[]): string {
   const rows = pin.match ? dhaSectors.filter((s) => s.sector.startsWith(pin.match as string)) : [];
   let body = "";
   if (pin.key === "office") {
@@ -87,16 +87,14 @@ function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): 
   if (pin.blurb && pin.key !== "office") {
     body += `<p style="margin:4px 0 0;color:#475569">${pin.blurb}</p>`;
   }
-  return `<div style="min-width:200px;max-width:260px"><strong style="font-size:15px">${pin.label}</strong>${body}<p style="margin:6px 0 0;font-size:12px;color:#64748b">Indicative prices, checked ${checkedOn}. Confirm the live rate with our office.</p></div>`;
+  return `<div style="min-width:200px;max-width:260px"><strong style="font-size:15px">${pin.label}</strong>${body}<p style="margin:6px 0 0;font-size:12px;color:#64748b">Indicative prices. Confirm the live rate with our office.</p></div>`;
 }
 
 export default function GtRoadLeafletMap({
   compact = false,
-  checkedOn = "7 Dec 2026",
   sectors,
 }: {
   compact?: boolean;
-  checkedOn?: string;
   /** Sector prices — from the Google Sheet when the page passes them, otherwise the code data. */
   sectors?: DhaSector[];
 }) {
@@ -144,7 +142,7 @@ export default function GtRoadLeafletMap({
           iconAnchor: [15, 15],
           popupAnchor: [0, -16],
         });
-        L.marker([pin.lat, pin.lon], { icon }).addTo(map).bindPopup(popupHtml(pin, dhaSectors, checkedOn));
+        L.marker([pin.lat, pin.lon], { icon }).addTo(map).bindPopup(popupHtml(pin, dhaSectors));
       }
     })();
 
@@ -155,7 +153,7 @@ export default function GtRoadLeafletMap({
         map = null;
       }
     };
-  }, [dhaSectors, checkedOn]);
+  }, [dhaSectors]);
 
   return (
     <div>

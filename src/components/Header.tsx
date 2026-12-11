@@ -7,7 +7,7 @@ import { agency, allListings } from "@/data/projects";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/dha-plots-files", label: "DHA Plots & Files" },
+  { href: "/dha-plots-files", label: "DHA Plots" },
   { href: "/#map", label: "Map" },
   { href: "/dha-sectors", label: "DHA Sectors" },
   { href: "/gt-road", label: "GT Road Rahwali Cantt" },
@@ -27,7 +27,7 @@ export default function Header() {
           <span>{agency.addressShort} · {agency.hours}</span>
           <span className="flex items-center gap-4">
             <span>{allListings.length} listings · DHA Gujranwala &amp; GT Road Rahwali Cantt</span>
-            <a className="font-bold text-gold-300 hover:text-white" href={`https://wa.me/${agency.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp {agency.phoneDisplay}</a>
+            <a className="animate-pulse font-bold text-gold-300 hover:text-white" href={`https://wa.me/${agency.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp {agency.phoneDisplay}</a>
           </span>
         </div>
       </div>

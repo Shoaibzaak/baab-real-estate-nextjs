@@ -18,8 +18,6 @@
 
 import { agency, allListings, dhaAllSectors, dhaFacts, dhaSectors, formatPrice, gtRoadAreas, nearbyPlaces, services, team, type DhaSector } from "@/data/projects";
 
-const CHECKED_ON = dhaFacts.checkedOn;
-
 export const QUICK_QUESTIONS = [
   "What is the price of a 5 Marla plot in Sector A?",
   "Which GT Road sectors do you cover?",
@@ -30,7 +28,7 @@ export const QUICK_QUESTIONS = [
 function projectAnswer(name: string): string {
   const p = allListings.find((x) => x.name.toLowerCase().includes(name.toLowerCase()));
   if (!p) return "";
-  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative, checked ${CHECKED_ON}).\n${p.configuration} · ${p.area} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
+  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative).\n${p.configuration} · ${p.area} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
 }
 
 function teamAnswer(): string {
@@ -118,8 +116,8 @@ function cheapestForSize(sectors: DhaSector[], size: string): string | null {
 
 export function answerQuestion(raw: string, data?: PriceData): string {
   const q = raw.toLowerCase().trim();
-  const { sectors, allSectors, checkedOn } = data ?? FALLBACK_DATA;
-  const disclaimer = ` (Indicative prices, checked ${checkedOn} — confirm the live rate with our office before paying anything.)`;
+  const { sectors, allSectors } = data ?? FALLBACK_DATA;
+  const disclaimer = ` (Indicative prices — confirm the live rate with our office before paying anything.)`;
   if (!q) return "Ask me about a GT Road side plot or file, a sector, our office, or our services — or tap one of the quick questions below.";
 
   // Greeting
@@ -158,7 +156,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
 
   // Cheapest / best
   if (q.includes("cheapest") || q.includes("lowest price") || q.includes("low budget") || q.includes("affordable")) {
-    return `The cheapest entry points (indicative, checked ${checkedOn}):\n• DHA Gujranwala — 5 Marla plot in Sector K from PKR 23 lakh\n• GT Road side — 5 Marla plot in Sector B from PKR 40 lakh\n• Executive Block — 1 Kanal plot from PKR 2.5 crore\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
+    return `The cheapest entry points (indicative):\n• DHA Gujranwala — 5 Marla plot in Sector K from PKR 23 lakh\n• GT Road side — 5 Marla plot in Sector B from PKR 40 lakh\n• Executive Block — 1 Kanal plot from PKR 2.5 crore\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
   }
 
   // Any price by sector + size, straight from the DHA rate sheet
@@ -179,7 +177,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         if (lines.length > 0) {
           const isGtRoad = (name: string) => sectors.some((x) => name === x.sector || name.startsWith(`${x.sector} `));
           const allGtRoad = rows.every((row) => isGtRoad(row.sector));
-          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
+          return `${wantSize} in ${wantSector} (indicative):\n${lines.join("\n")}${disclaimer}\n\n${allGtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
         }
         return `We don't have a ${wantSize} rate listed for ${wantSector} in our rate sheet right now. WhatsApp ${agency.phoneDisplay} with the sector and size and the office will check the live rate for you.`;
       }
@@ -188,7 +186,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     if (wantSize && !wantSector) {
       const lines = sizeAcrossSectors(sectors, wantSize);
       if (lines.length > 0) {
-        return `${wantSize} plots on the GT Road side (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nGT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
+        return `${wantSize} plots on the GT Road side (indicative):\n${lines.join("\n")}${disclaimer}\n\nGT Road plots & files: /gt-road — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
       }
       const ref = sizeAcrossSectors(allSectors, wantSize);
       if (ref.length > 0) {
@@ -201,7 +199,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
         allSectors.find((x) => x.sector.startsWith(wantSector));
       if (row) {
         const gtRoad = sectors.some((x) => row.sector === x.sector || row.sector.startsWith(`${x.sector} `));
-        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road.`;
+        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative).${disclaimer}\n\n${gtRoad ? "That is on the GT Road side, Rahwali Cantt." : "That sector is in DHA Gujranwala — we list plots across DHA."} GT Road plots & files: /gt-road.`;
       }
     }
   }
@@ -210,7 +208,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
   if (q.includes("sector")) {
     const hit = gtRoadAreas.find((a) => q.includes(a.name.toLowerCase()));
     if (hit) return `${hit.name} — ${hit.blurb}\nSizes: ${hit.sizes}.\nIndicative prices: ${hit.priceNote}.${disclaimer}\n\nGT Road plots & files: /gt-road`;
-    return `GT Road side sectors (checked ${checkedOn}):\n` +
+    return `GT Road side sectors:\n` +
       dhaSectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
       `${disclaimer}\n\nGT Road plots & files: /gt-road`;
   }
@@ -224,7 +222,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     if (size) {
       const lines = sizeAcrossSectors(allSectors, size);
       if (lines.length > 0) {
-        return `DHA Gujranwala — ${size} (indicative, checked ${checkedOn}):\n` +
+        return `DHA Gujranwala — ${size} (indicative):\n` +
           lines.join("\n") +
           `${disclaimer}\n\nGT Road plots & files: /gt-road`;
       }
@@ -241,7 +239,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
       cheapestForSize(sectors, "10 Marla"),
       cheapestForSize(sectors, "1 Kanal"),
     ].filter((x): x is string => x !== null);
-    return `Prices depend on the sector and size. A few starting points (indicative, checked ${checkedOn}):\n${starts.map((x) => `• ${x}`).join("\n")}\nTell me the sector and size (for example "10 Marla in Sector B") and I will give you the exact range.`;
+    return `Prices depend on the sector and size. A few starting points (indicative):\n${starts.map((x) => `• ${x}`).join("\n")}\nTell me the sector and size (for example "10 Marla in Sector B") and I will give you the exact range.`;
   }
 
   // Services
